@@ -1,0 +1,48 @@
+# MarbleSend Community with Docker.
+#
+#   1. Choose a database password:   export MARBLESEND_DB_PASSWORD='a long random password'
+#   2. Start:                        docker compose up -d
+#   3. Open http://localhost:8080/migrate-web.php?setup=1 and follow the setup wizard.
+#      Database host: db   Database name: marblesend   User: marblesend   Password: the one from step 1
+#
+# The application files and the database live on named volumes (app, db). Updating MarbleSend from its own Update page,
+# or upgrading to MarbleSend Pro, changes the files on the app volume and survives `docker compose up -d --force-recreate`.
+# Rebuilding the image does not replace files that are already on the app volume.
+services:
+  web:
+    build: .
+    image: marblesend-community:local
+    restart: unless-stopped
+    ports:
+      - "${MARBLESEND_PORT:-8080}:80"
+    volumes:
+      - app:/var/www/html
+    depends_on:
+      - db
+
+  worker:
+    image: marblesend-community:local
+    restart: unless-stopped
+    user: www-data
+    entrypoint: ["sh", "-c"]
+    command: ["while true; do if [ -f /var/www/html/app/config/config.php ]; then php /var/www/html/worker.php; fi; sleep 60; done"]
+    volumes:
+      - app:/var/www/html
+    depends_on:
+      - web
+      - db
+
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: marblesend
+      MARIADB_USER: marblesend
+      MARIADB_PASSWORD: ${MARBLESEND_DB_PASSWORD:?Set MARBLESEND_DB_PASSWORD before starting}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db:/var/lib/mysql
+
+volumes:
+  app:
+  db:

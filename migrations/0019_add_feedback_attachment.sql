@@ -1,0 +1,3 @@
+-- Migration 0019: Feedback attachment support (Bugs report screenshot & Testimonial avatar).
+-- Adds attachment_path column to cm_feedback via sibling hook .php
+-- for portability across MySQL 8.0+ and MariaDB 10.6+.

@@ -1,0 +1,28 @@
+-- Migration 0017: Licensing & Update Gating.
+--
+-- Numbering note: 0013 was already consumed by cm_ai_providers and 0016 was the
+-- highest existing migration, so this lands as 0017 — sequential allocation,
+-- not a gap.
+--
+-- No new table: license state lives entirely in the existing cm_settings
+-- key/value store (same pattern as cm_settings['worker_lock'],
+-- ['default_utm'], deliverability's cache keys, etc. — see
+-- app/services/DeliverabilityService.php's readCache()/writeCache() for
+-- the established idiom this follows).
+--
+-- Design note: signing the whole blob with a local HMAC derived from
+-- ENCRYPTION_KEY would provide zero protection against a buyer editing their
+-- own DB — the attacker holds the same local key the HMAC is derived from.
+-- So cm_settings['license'] instead
+-- stores a License Grant Token (LGT): an Ed25519-signed token issued by
+-- the vendor-operated License Server (a separate service)
+-- and verified locally with a public key pinned in
+-- app/services/LicenseService.php's source — a signature the buyer cannot
+-- forge without the server's private key. See LicenseService.php for the
+-- full verification contract.
+--
+-- Both keys seeded as NULL/absent so isLicensed() has an unambiguous
+-- "never activated" starting state; INSERT IGNORE keeps this idempotent
+-- against a DB where this migration's setup already ran.
+INSERT IGNORE INTO cm_settings (`key`, `value`) VALUES ('license', 'null');
+INSERT IGNORE INTO cm_settings (`key`, `value`) VALUES ('license_last_check', 'null');

@@ -1,0 +1,17 @@
+# Document root .htaccess — rewrite everything to the front controller
+# except real files/directories (assets/, track/, migrate-web.php, etc.),
+# and deny direct access to dotfiles.
+
+Options -Indexes
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+RewriteEngine On
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+RewriteRule ^ index.php [L]

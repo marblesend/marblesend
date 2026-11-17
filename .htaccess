@@ -1,0 +1,34 @@
+# Root .htaccess — for "Option B" installs (whole repo uploaded into
+# public_html, see DEPLOYMENT.md §2). On Option A installs the document root
+# is public/ and this file is never served. Safe to keep in both cases.
+#
+# 1. Deny direct web access to everything that is not public/ (config.php
+#    holds DB credentials + ENCRYPTION_KEY).
+# 2. Route the remaining requests into public/.
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Never serve application internals, whatever the file type.
+    RewriteRule ^(app|storage|migrations|vendor|vendor-lite|tests|tools|docker|scratch|wordpress-plugin|assets-src|\.git|\.github)(/|$) - [R=404,L,NC]
+
+    # Never serve top-level source/doc/config files.
+    RewriteRule ^(worker|migrate)\.php$ - [R=404,L,NC]
+    RewriteRule ^[^/]+\.(md|sql|lock|json|neon|xml|yml|yaml|js|log|zip|dist|example)$ - [R=404,L,NC]
+    RewriteRule (^|/)\.(?!well-known/) - [R=404,L]
+
+    # Everything else is served out of public/.
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Fail closed if mod_rewrite is unavailable: no rewrite = no exposure of source.
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>
+
+<FilesMatch "^(config(\.example)?\.php|composer\.(json|lock)|phpunit\.xml|phpstan\.neon|docker-compose\.yml|Dockerfile)$">
+    Require all denied
+</FilesMatch>
