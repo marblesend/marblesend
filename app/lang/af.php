@@ -4672,4 +4672,7 @@ Gee dit tot 5 minute ná stoor voordat jy weer kontroleer.',
     'upsell.starter_credits_free.point1' => 'Probeer die byvoegings gratis',
     'upsell.starter_credits_free.point2' => 'Ingesluit by MarbleSend Pro',
     'upsell.starter_credits_free.point3' => 'Eis dit in Settings',
+    'settings.smtp.quota_exceeded_ses' => 'Jy het jou limiet van :max MarbleSend SES-profiel(e) bereik. Gradeer jou lisensie op of voeg gleuwe by om meer te skep.',
+    'settings.smtp.quota_exceeded_custom' => 'Jy het jou limiet van :max BYO SMTP-profiel(e) bereik. Gradeer jou lisensie op of voeg gleuwe by om meer te skep.',
+    'edition.connect.retry' => 'Die laaste poging om te koppel is nie voltooi nie, so geen lisensie is nog aktief nie. Jy kan weer koppel.',
 ];

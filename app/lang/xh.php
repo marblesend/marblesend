@@ -4672,4 +4672,7 @@ Yinike ukuya kutsho kwimizuzu emi-5 emva kokugcina phambi kokuba uphinde ujonge.
     'upsell.starter_credits_free.point1' => 'Zama izongezelelo ngaphandle kwentlawulo',
     'upsell.starter_credits_free.point2' => 'Zibandakanyiwe kwi-MarbleSend Pro',
     'upsell.starter_credits_free.point3' => 'Zicele kwi-Settings',
+    'settings.smtp.quota_exceeded_ses' => 'Ufikile kumda wakho wee-profayile ezingama-:max ze-MarbleSend SES. Hlaziya ilayisensi yakho okanye yongeza iindawo ukuze wenze ezinye.',
+    'settings.smtp.quota_exceeded_custom' => 'Ufikile kumda wakho wee-profayile ezingama-:max ze-BYO SMTP. Hlaziya ilayisensi yakho okanye yongeza iindawo ukuze wenze ezinye.',
+    'edition.connect.retry' => 'Uzame ukudibanisa kokugqibela akugqibelelanga, ngoko ke akukabikho layisensi esebenzayo. Ungaqhagamshela kwakhona.',
 ];

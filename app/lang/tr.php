@@ -4672,4 +4672,7 @@ Tekrar kontrol etmeden önce kaydettikten sonra 5 dakikaya kadar zaman tanıyın
     'upsell.starter_credits_free.point1' => 'Eklentileri ücretsiz deneyin',
     'upsell.starter_credits_free.point2' => 'MarbleSend Pro ile birlikte gelir',
     'upsell.starter_credits_free.point3' => 'Settings içinden alın',
+    'settings.smtp.quota_exceeded_ses' => 'MarbleSend SES profili sınırınıza (:max) ulaştınız. Daha fazlasını oluşturmak için lisansınızı yükseltin veya slot ekleyin.',
+    'settings.smtp.quota_exceeded_custom' => 'BYO SMTP profili sınırınıza (:max) ulaştınız. Daha fazlasını oluşturmak için lisansınızı yükseltin veya slot ekleyin.',
+    'edition.connect.retry' => 'Son bağlanma denemesi tamamlanmadı, bu yüzden henüz etkin bir lisans yok. Yeniden bağlanabilirsiniz.',
 ];

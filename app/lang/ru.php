@@ -4672,4 +4672,7 @@ return [
     'upsell.starter_credits_free.point1' => 'Попробуйте дополнения бесплатно',
     'upsell.starter_credits_free.point2' => 'Входит в MarbleSend Pro',
     'upsell.starter_credits_free.point3' => 'Получите их в Settings',
+    'settings.smtp.quota_exceeded_ses' => 'Вы достигли лимита в :max профилей MarbleSend SES. Обновите лицензию или добавьте слоты, чтобы создать больше.',
+    'settings.smtp.quota_exceeded_custom' => 'Вы достигли лимита в :max профилей BYO SMTP. Обновите лицензию или добавьте слоты, чтобы создать больше.',
+    'edition.connect.retry' => 'Последняя попытка подключения не завершилась, поэтому активной лицензии пока нет. Вы можете подключиться снова.',
 ];

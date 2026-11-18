@@ -6,20 +6,9 @@
 ?>
 <div x-data="contactsList()" class="flex flex-col gap-6 max-w-7xl mx-auto">
     <?php require __DIR__ . '/partials/contact_groups.php'; ?>
-    <?php if (\App\Lib\Edition::can('housekeeping')): ?>
+    <?php $housekeepingOpen = \App\Lib\Edition::can('housekeeping'); ?>
+    <?php if ($housekeepingOpen): ?>
     <?php require __DIR__ . '/partials/contact_housekeeping.php'; ?>
-    <?php else: ?>
-    <div x-show="housekeepingModalOpen" x-cloak @keydown.escape.window="housekeepingModalOpen = false"
-         class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-        <div @click.away="housekeepingModalOpen = false" class="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto flex flex-col items-end gap-2">
-            <button type="button" @click="housekeepingModalOpen = false" aria-label="<?= htmlspecialchars(__('edition.close'), ENT_QUOTES, 'UTF-8') ?>"
-                    class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-on-surface transition-colors">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
-            <?php $capability = 'housekeeping'; ?>
-            <?php require __DIR__ . '/partials/pro_upsell_card.php'; ?>
-        </div>
-    </div>
     <?php endif; ?>
     <!-- ═══════════════════════════════════════════════════════ -->
     <!-- 1. HEADER & BREADCRUMBS                                  -->
@@ -175,7 +164,7 @@
                     <?= htmlspecialchars(__('contacts.groups.manage'), ENT_QUOTES, 'UTF-8') ?>
                 </button>
 
-                <button type="button" @click="openHousekeepingModal()"
+                <button type="button" <?= $housekeepingOpen ? '@click="openHousekeepingModal()"' : 'data-pro-gate="housekeeping"' ?>
                         class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface text-xs font-semibold border border-outline-variant transition-all inline-flex items-center gap-1.5">
                     <svg class="w-3.5 h-3.5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                     <span><?= htmlspecialchars(__('contacts.housekeeping.btn'), ENT_QUOTES, 'UTF-8') ?></span>
@@ -523,9 +512,6 @@ function contactsList() {
         ...msGroupsMixin(),
         <?php if (\App\Lib\Edition::can('housekeeping')): ?>
         ...msHousekeepingMixin(),
-        <?php else: ?>
-        housekeepingModalOpen: false,
-        openHousekeepingModal() { this.housekeepingModalOpen = true; },
         <?php endif; ?>
         groupBulkOpen: false,
         groupBulkAction: 'add_group',

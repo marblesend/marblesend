@@ -132,14 +132,17 @@ final class LicenseService
     private static ?array $pinnedKeysOverride = null;
 
     /**
-     * True while APP_ENV !== 'production' — the single dev bypass, per
-     * config.example.php's APP_ENV comment. Centralized here so every call
-     * site (worker checkLicense(), soft-lock guards, this class' own
-     * methods) gets the same answer instead of re-deriving it.
+     * True only when APP_ENV is exactly 'local' — the single dev bypass, per
+     * config.example.php's APP_ENV comment. A missing key, a typo or any other
+     * word ('Production', 'prod', 'staging', '') is production, the same way
+     * every other reader of APP_ENV treats it, so a forgotten or mistyped value
+     * never opens the bypass. Centralized here so every call site (worker
+     * checkLicense(), soft-lock guards, this class' own methods) gets the same
+     * answer instead of re-deriving it.
      */
     public static function isLocalEnv(): bool
     {
-        return (string) Config::get('APP_ENV', 'local') !== 'production';
+        return (string) Config::get('APP_ENV', 'production') === 'local';
     }
 
     /**
@@ -304,6 +307,14 @@ final class LicenseService
             'has_pro_files' => Edition::hasProFiles(),
             'upgrade_required' => $installed === Edition::COMMUNITY && in_array($licenseType, ['regular', 'extended'], true),
             'license_type' => $licenseType,
+            // A Community install whose last Connect did not complete: the License Server was reached and the attempt is on
+            // record (so the install may still check for updates), but no usable licence came out of it. The screen offers
+            // Connect again. Not for a paid key (that is not a Community registration) and not for a licence that is active.
+            'connect_retry' => $installed === Edition::COMMUNITY
+                && !DemoMode::enabled()
+                && ($license['activated_at'] ?? null) !== null
+                && !in_array($licenseType, ['regular', 'extended'], true)
+                && $publicStatus !== 'active',
             'domain' => $license['domain'] ?? null,
             'activated_at' => $license['activated_at'] ?? null,
             'last_verified_at' => $license['last_verified_at'] ?? null,

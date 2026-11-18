@@ -4672,4 +4672,7 @@ Geef het na het opslaan tot 5 minuten voordat u opnieuw controleert.',
     'upsell.starter_credits_free.point1' => 'Probeer de add-ons gratis',
     'upsell.starter_credits_free.point2' => 'Inbegrepen bij MarbleSend Pro',
     'upsell.starter_credits_free.point3' => 'Claim het in Settings',
+    'settings.smtp.quota_exceeded_ses' => 'U heeft uw limiet van :max MarbleSend SES-profiel(en) bereikt. Upgrade uw licentie of voeg slots toe om er meer aan te maken.',
+    'settings.smtp.quota_exceeded_custom' => 'U heeft uw limiet van :max BYO SMTP-profiel(en) bereikt. Upgrade uw licentie of voeg slots toe om er meer aan te maken.',
+    'edition.connect.retry' => 'De laatste verbindingspoging is niet voltooid, dus er is nog geen licentie actief. U kunt opnieuw verbinden.',
 ];

@@ -72,7 +72,8 @@ $configPath = __DIR__ . '/config/config.php';
 /** @var array<string,mixed>|null $config */
 $config = is_file($configPath) ? require $configPath : null;
 
-$appEnv = is_array($config) ? (string) ($config['APP_ENV'] ?? 'local') : 'local';
+// A config file without the key is production. Only a request before any config.php exists (the setup wizard) keeps 'local'.
+$appEnv = is_array($config) ? (string) ($config['APP_ENV'] ?? 'production') : 'local';
 // Verbose errors/stack traces only when config.php EXPLICITLY sets APP_ENV=local.
 // Anything else — including a missing/typo'd value or a pre-install request —
 // is treated as production so a forgotten flag never leaks paths or SQL.
@@ -95,6 +96,35 @@ if (is_array($config)) {
 
 Auth::configure($appEnv);
 SecurityHeaders::send(is_array($config) ? $config : null);
+
+// The public pages (the cron trigger, the confirm, subscribe and unsubscribe pages, the tracking pixels) and the public forms of
+// the front controller (sign-in, two-factor, password reset, sign-up pages) read their parameters as text, and the handler below
+// turns "Array to string conversion" into a 500. A parameter sent as a list (?token[]=x) is therefore treated as missing for
+// them, and each gives its ordinary answer for a missing value. The GET reads of the API are treated the same way (see below); every other script and route keeps the lists it may receive.
+$scriptName = is_string($_SERVER['SCRIPT_NAME'] ?? null) ? $_SERVER['SCRIPT_NAME'] : '';
+$requestPath = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
+$textOnly = false;
+foreach (['/cron.php', '/confirm.php', '/unsubscribe.php', '/subscribe.php', '/track/open.php', '/track/click.php'] as $textOnlyScript) {
+    if (str_ends_with($scriptName, $textOnlyScript)) {
+        $textOnly = true;
+        break;
+    }
+}
+if (!$textOnly) {
+    $textOnly = preg_match('#/(?:login(?:/(?:2fa|forgot|reset))?|subscribe|s/[^/]+)/?$#', $requestPath) === 1;
+}
+if ($textOnly) {
+    $_GET = array_filter($_GET, 'is_scalar');
+    $_POST = array_filter($_POST, 'is_scalar');
+    $_REQUEST = array_filter($_REQUEST, 'is_scalar');
+} elseif (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && preg_match('#/api/#', $requestPath) === 1) {
+    // The reads of the API take their query parameters as text too, so a list is dropped there as well. The one read that really
+    // takes lists is the contact list (its multi-value filters); those keep theirs.
+    $listKeys = preg_match('#/api/contacts(?:/|$)#', $requestPath) === 1 ? ['status', 'tag', 'exclude_tag', 'group_id', 'exclude_group_id'] : [];
+    $dropLists = static fn (array $values): array => array_filter($values, static fn (mixed $value, int|string $key): bool => is_scalar($value) || in_array($key, $listKeys, true), ARRAY_FILTER_USE_BOTH);
+    $_GET = $dropLists($_GET);
+    $_REQUEST = $dropLists($_REQUEST);
+}
 
 set_error_handler(static function (int $severity, string $message, string $file, int $line): bool {
     if (!(error_reporting() & $severity)) {

@@ -4672,4 +4672,7 @@ Beri waktu hingga 5 menit setelah menyimpan sebelum memeriksa lagi.',
     'upsell.starter_credits_free.point1' => 'Coba add-on tanpa biaya',
     'upsell.starter_credits_free.point2' => 'Termasuk dalam MarbleSend Pro',
     'upsell.starter_credits_free.point3' => 'Klaim di Settings',
+    'settings.smtp.quota_exceeded_ses' => 'Anda telah mencapai batas :max profil MarbleSend SES. Upgrade lisensi Anda atau tambahkan slot untuk membuat lebih banyak.',
+    'settings.smtp.quota_exceeded_custom' => 'Anda telah mencapai batas :max profil BYO SMTP. Upgrade lisensi Anda atau tambahkan slot untuk membuat lebih banyak.',
+    'edition.connect.retry' => 'Percobaan terhubung terakhir tidak selesai, sehingga belum ada lisensi yang aktif. Anda dapat menghubungkan lagi.',
 ];

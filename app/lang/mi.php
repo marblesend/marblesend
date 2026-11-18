@@ -4672,4 +4672,7 @@ Hoatu kia tae ki te 5 meneti i muri i te tiaki i mua i tō tirotiro anō.',
     'upsell.starter_credits_free.point1' => 'Whakamātauria ngā tāpiritanga kāore he utu',
     'upsell.starter_credits_free.point2' => 'Kei roto i a MarbleSend Pro',
     'upsell.starter_credits_free.point3' => 'Tangohia i Settings',
+    'settings.smtp.quota_exceeded_ses' => 'Kua tae koe ki tō rohe o :max kōtaha MarbleSend SES. Whakahouhia tō raihana, tāpirihia rānei ētahi wāhi hei hanga atu anō.',
+    'settings.smtp.quota_exceeded_custom' => 'Kua tae koe ki tō rohe o :max kōtaha BYO SMTP. Whakahouhia tō raihana, tāpirihia rānei ētahi wāhi hei hanga atu anō.',
+    'edition.connect.retry' => 'Kīhai i oti te whakamātau whakawhiti whakamutunga, no reira kāore anō he raihana hohe. Ka taea e koe te hono anō.',
 ];

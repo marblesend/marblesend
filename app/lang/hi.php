@@ -4672,4 +4672,7 @@ job उसी खाते की किसी दूसरी साइट क�
     'upsell.starter_credits_free.point1' => 'ऐड-ऑन बिना शुल्क आज़माएँ',
     'upsell.starter_credits_free.point2' => 'MarbleSend Pro में शामिल',
     'upsell.starter_credits_free.point3' => 'Settings में जाकर लें',
+    'settings.smtp.quota_exceeded_ses' => 'आप MarbleSend SES प्रोफ़ाइल की अपनी सीमा :max तक पहुँच चुके हैं। और बनाने के लिए अपना लाइसेंस अपग्रेड करें या स्लॉट जोड़ें।',
+    'settings.smtp.quota_exceeded_custom' => 'आप BYO SMTP प्रोफ़ाइल की अपनी सीमा :max तक पहुँच चुके हैं। और बनाने के लिए अपना लाइसेंस अपग्रेड करें या स्लॉट जोड़ें।',
+    'edition.connect.retry' => 'कनेक्ट करने का पिछला प्रयास पूरा नहीं हुआ, इसलिए अभी कोई लाइसेंस सक्रिय नहीं है। आप फिर से कनेक्ट कर सकते हैं।',
 ];

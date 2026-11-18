@@ -4672,4 +4672,7 @@ Yinike kuze kufike emizuzwini emi-5 ngemva kokugcina ngaphambi kokuba uphinde uh
     'upsell.starter_credits_free.point1' => 'Zama izengezo ngaphandle kwenhlawulo',
     'upsell.starter_credits_free.point2' => 'Kufakiwe ku-MarbleSend Pro',
     'upsell.starter_credits_free.point3' => 'Wacele ku-Settings',
+    'settings.smtp.quota_exceeded_ses' => 'Ufinyelele umkhawulo wakho wamaphrofayili angu-:max e-MarbleSend SES. Thuthukela ilayisense yakho noma ungeze izikhala ukuze udale eziningi.',
+    'settings.smtp.quota_exceeded_custom' => 'Ufinyelele umkhawulo wakho wamaphrofayili angu-:max e-BYO SMTP. Thuthukela ilayisense yakho noma ungeze izikhala ukuze udale eziningi.',
+    'edition.connect.retry' => 'Umzamo wokugcina wokuxhuma awuphelele, ngakho-ke ayikho ilayisense esebenzayo okwamanje. Ungaxhuma futhi.',
 ];

@@ -4672,4 +4672,7 @@ folder가 잘못되었습니다. worker.php는 public을 포함하는 folder에 
     'upsell.starter_credits_free.point1' => '애드온을 무료로 체험',
     'upsell.starter_credits_free.point2' => 'MarbleSend Pro에 포함',
     'upsell.starter_credits_free.point3' => 'Settings에서 받기',
+    'settings.smtp.quota_exceeded_ses' => 'MarbleSend SES 프로필 한도(:max개)에 도달했습니다. 라이선스를 업그레이드하거나 슬롯을 추가하여 더 만드세요.',
+    'settings.smtp.quota_exceeded_custom' => 'BYO SMTP 프로필 한도(:max개)에 도달했습니다. 라이선스를 업그레이드하거나 슬롯을 추가하여 더 만드세요.',
+    'edition.connect.retry' => '마지막 연결 시도가 완료되지 않아 아직 활성화된 라이선스가 없습니다. 다시 연결할 수 있습니다.',
 ];

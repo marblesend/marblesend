@@ -567,12 +567,12 @@
                 <!-- Recipient Pagination & Options -->
                 <div class="mt-4 pt-3 border-t border-outline-variant/40 space-y-3">
                     <div x-show="recipientMode === 'manual'" class="flex items-center justify-between text-xs text-outline">
-                        <button type="button" @click="changeContactPage(contactsPage - 1)" :disabled="contactsPage <= 1"
+                        <button type="button" aria-label="<?= htmlspecialchars(__('common.previous'), ENT_QUOTES, 'UTF-8') ?>" @click="changeContactPage(contactsPage - 1)" :disabled="contactsPage <= 1"
                                 class="p-1 rounded hover:bg-surface-container-high disabled:opacity-30 disabled:cursor-not-allowed">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                         </button>
                         <span class="font-mono text-[11px]" x-text="<?= htmlspecialchars(json_encode(__('campaigns.pagination.page_of'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR), ENT_QUOTES, 'UTF-8') ?>.replace(':current', contactsPage).replace(':total', contactsTotalPages)"></span>
-                        <button type="button" @click="changeContactPage(contactsPage + 1)" :disabled="contactsPage >= contactsTotalPages"
+                        <button type="button" aria-label="<?= htmlspecialchars(__('common.next'), ENT_QUOTES, 'UTF-8') ?>" @click="changeContactPage(contactsPage + 1)" :disabled="contactsPage >= contactsTotalPages"
                                 class="p-1 rounded hover:bg-surface-container-high disabled:opacity-30 disabled:cursor-not-allowed">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                         </button>

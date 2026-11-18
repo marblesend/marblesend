@@ -369,3 +369,9 @@ html.light #schedules-optimization-tip {
     background-image: linear-gradient(135deg, #fff7ed 0%, #ffffff 55%, #fffbeb 100%) !important;
     border-color: rgba(217, 119, 6, 0.35) !important;
 }
+
+/* A control revealed by hovering its row (opacity-0 group-hover:opacity-100) is also revealed when anything in the row has the
+   keyboard focus; the pre-built stylesheet has no focus-within variant of that class. */
+.group:focus-within .group-hover\:opacity-100 {
+    opacity: 1;
+}

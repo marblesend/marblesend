@@ -4672,4 +4672,7 @@ folder 不对。worker.php 位于包含 public 的 folder 中，而不是在 pub
     'upsell.starter_credits_free.point1' => '免费试用附加服务',
     'upsell.starter_credits_free.point2' => '包含在 MarbleSend Pro 中',
     'upsell.starter_credits_free.point3' => '在 Settings 中领取',
+    'settings.smtp.quota_exceeded_ses' => '您已达到 :max 个 MarbleSend SES 配置的上限。请升级许可证或添加名额以创建更多。',
+    'settings.smtp.quota_exceeded_custom' => '您已达到 :max 个 BYO SMTP 配置的上限。请升级许可证或添加名额以创建更多。',
+    'edition.connect.retry' => '上一次连接尝试未完成，因此目前没有有效的许可证。您可以再次连接。',
 ];

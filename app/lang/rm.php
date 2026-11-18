@@ -4672,4 +4672,7 @@ Dai ad el fin a 5 minutas suenter memorisar avant che controllar danovamain.',
     'upsell.starter_credits_free.point1' => 'Empruvar ils add-ons senza custs',
     'upsell.starter_credits_free.point2' => 'Inclus en MarbleSend Pro',
     'upsell.starter_credits_free.point3' => 'Pretender en Settings',
+    'settings.smtp.quota_exceeded_ses' => 'Ti has cuntanschì tia limita da :max profil(s) MarbleSend SES. Meglieschi ta licenza u agiunscha plazzas per crear dapli.',
+    'settings.smtp.quota_exceeded_custom' => 'Ti has cuntanschì tia limita da :max profil(s) BYO SMTP. Meglieschi ta licenza u agiunscha plazzas per crear dapli.',
+    'edition.connect.retry' => 'L\'ultima empruvada da connectar n\'è betg vegnida a fin, perquai che nagina licenza n\'è anc activa. Ti pos connectar danovamain.',
 ];

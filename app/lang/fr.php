@@ -4672,4 +4672,7 @@ Laissez jusqu\'à 5 minutes après l\'enregistrement avant de vérifier à nouve
     'upsell.starter_credits_free.point1' => 'Essayez les add-ons gratuitement',
     'upsell.starter_credits_free.point2' => 'Inclus avec MarbleSend Pro',
     'upsell.starter_credits_free.point3' => 'Réclamez-les dans Settings',
+    'settings.smtp.quota_exceeded_ses' => 'Vous avez atteint votre limite de :max profil(s) MarbleSend SES. Mettez à niveau votre licence ou ajoutez des emplacements pour en créer davantage.',
+    'settings.smtp.quota_exceeded_custom' => 'Vous avez atteint votre limite de :max profil(s) BYO SMTP. Mettez à niveau votre licence ou ajoutez des emplacements pour en créer davantage.',
+    'edition.connect.retry' => 'La dernière tentative de connexion n\'a pas abouti, donc aucune licence n\'est encore active. Vous pouvez vous connecter à nouveau.',
 ];

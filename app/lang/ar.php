@@ -4672,4 +4672,7 @@ folder خاطئ. يوجد worker.php في folder الذي يحتوي public ول
     'upsell.starter_credits_free.point1' => 'جرّب الإضافات دون تكلفة',
     'upsell.starter_credits_free.point2' => 'مضمّنة مع MarbleSend Pro',
     'upsell.starter_credits_free.point3' => 'احصل عليها من Settings',
+    'settings.smtp.quota_exceeded_ses' => 'لقد بلغت الحد الأقصى وهو :max من ملفات MarbleSend SES. قم بترقية ترخيصك أو أضف خانات لإنشاء المزيد.',
+    'settings.smtp.quota_exceeded_custom' => 'لقد بلغت الحد الأقصى وهو :max من ملفات BYO SMTP. قم بترقية ترخيصك أو أضف خانات لإنشاء المزيد.',
+    'edition.connect.retry' => 'لم تكتمل آخر محاولة اتصال، لذا لا يوجد ترخيص نشط بعد. يمكنك الاتصال مرة أخرى.',
 ];

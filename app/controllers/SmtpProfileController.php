@@ -56,35 +56,7 @@ final class SmtpProfileController
         $pdo = Db::pdo();
         $providerType = ($input['provider_type'] ?? '') === 'marblesend_ses' ? 'marblesend_ses' : 'custom';
 
-        // Check profile quota against signed license entitlements
-        $licenseService = new \App\Services\LicenseService();
-        $entitlements = $licenseService->getEntitlements();
-        $maxSmtp = (int) ($entitlements['max_smtp_profiles'] ?? 2);
-        $maxSes = (int) ($entitlements['max_ses_profiles'] ?? 1);
-
-        if ($providerType === 'marblesend_ses') {
-            $stmt = $pdo->query("SELECT COUNT(*) FROM cm_smtp_profiles WHERE provider_type = 'marblesend_ses'");
-            $sesCount = (int) $stmt->fetchColumn();
-            if ($sesCount >= $maxSes) {
-                Json::error(
-                    "You have reached your limit of {$maxSes} MarbleSend SES profile(s). Upgrade your license or add slots to create more.",
-                    'QUOTA_EXCEEDED',
-                    ['current' => $sesCount, 'max' => $maxSes],
-                    403
-                );
-            }
-        } else {
-            $stmt = $pdo->query("SELECT COUNT(*) FROM cm_smtp_profiles WHERE provider_type != 'marblesend_ses'");
-            $smtpCount = (int) $stmt->fetchColumn();
-            if ($smtpCount >= $maxSmtp) {
-                Json::error(
-                    "You have reached your limit of {$maxSmtp} BYO SMTP profile(s). Upgrade your license or add slots to create more.",
-                    'QUOTA_EXCEEDED',
-                    ['current' => $smtpCount, 'max' => $maxSmtp],
-                    403
-                );
-            }
-        }
+        $this->assertRoomForKind($pdo, $providerType);
 
         $passwordEnc = ($providerType === 'custom' && !empty($input['password']))
             ? Crypto::encrypt((string) $input['password'])
@@ -110,6 +82,44 @@ final class SmtpProfileController
     }
 
     /**
+     * Refuses with 403 QUOTA_EXCEEDED when one more profile of $providerType would pass the limit of the signed licence
+     * entitlements. Used wherever a profile becomes one of that kind: creating one and changing the kind of an existing one.
+     */
+    private function assertRoomForKind(\PDO $pdo, string $providerType): void
+    {
+        $licenseService = new \App\Services\LicenseService();
+        $entitlements = $licenseService->getEntitlements();
+        $maxSmtp = (int) ($entitlements['max_smtp_profiles'] ?? 2);
+        $maxSes = (int) ($entitlements['max_ses_profiles'] ?? 1);
+
+        if ($providerType === 'marblesend_ses') {
+            $stmt = $pdo->query("SELECT COUNT(*) FROM cm_smtp_profiles WHERE provider_type = 'marblesend_ses'");
+            $sesCount = (int) $stmt->fetchColumn();
+            if ($sesCount >= $maxSes) {
+                Json::error(
+                    __('settings.smtp.quota_exceeded_ses', ['max' => $maxSes]),
+                    'QUOTA_EXCEEDED',
+                    ['current' => $sesCount, 'max' => $maxSes],
+                    403
+                );
+            }
+
+            return;
+        }
+
+        $stmt = $pdo->query("SELECT COUNT(*) FROM cm_smtp_profiles WHERE provider_type != 'marblesend_ses'");
+        $smtpCount = (int) $stmt->fetchColumn();
+        if ($smtpCount >= $maxSmtp) {
+            Json::error(
+                __('settings.smtp.quota_exceeded_custom', ['max' => $maxSmtp]),
+                'QUOTA_EXCEEDED',
+                ['current' => $smtpCount, 'max' => $maxSmtp],
+                403
+            );
+        }
+    }
+
+    /**
      * @param array<string,string> $params
      */
     public function update(array $params): void
@@ -132,6 +142,13 @@ final class SmtpProfileController
 
         if ($errors !== []) {
             Json::error('Validation failed', 'VALIDATION_ERROR', ['fields' => $errors], 400);
+        }
+
+        // Changing the kind of a profile adds one to the other kind, so it is held to that kind's quota exactly as creating is.
+        // Editing within the same kind is never refused (a profile above the quota, from a former Pro install, stays editable).
+        $existingKind = ($existing['provider_type'] ?? '') === 'marblesend_ses' ? 'marblesend_ses' : 'custom';
+        if ($providerType !== $existingKind) {
+            $this->assertRoomForKind($pdo, $providerType);
         }
 
         $passwordEnc = null;

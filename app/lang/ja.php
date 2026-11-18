@@ -4672,4 +4672,7 @@ folder が違います。worker.php は public を含む folder にあり、publ
     'upsell.starter_credits_free.point1' => 'アドオンを無料でお試し',
     'upsell.starter_credits_free.point2' => 'MarbleSend Pro に含まれます',
     'upsell.starter_credits_free.point3' => 'Settings から受け取れます',
+    'settings.smtp.quota_exceeded_ses' => 'MarbleSend SES プロファイルの上限（:max 件）に達しました。ライセンスをアップグレードするか、スロットを追加してください。',
+    'settings.smtp.quota_exceeded_custom' => 'BYO SMTP プロファイルの上限（:max 件）に達しました。ライセンスをアップグレードするか、スロットを追加してください。',
+    'edition.connect.retry' => '前回の接続は完了しなかったため、有効なライセンスはまだありません。もう一度接続できます。',
 ];

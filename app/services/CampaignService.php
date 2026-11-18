@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Lib\Db;
+use App\Lib\Edition;
 use App\Lib\Json;
 use App\Lib\ProHooks;
 use PDO;
@@ -185,7 +186,9 @@ final class CampaignService
 
         $rawAb = $campaign['ab_test'] ?? null;
         $ab = is_string($rawAb) ? Json::decode($rawAb) : null;
-        $isAbTest = is_array($ab) && !empty($ab['enabled']);
+        // A draft stored while A/B testing was on keeps its settings; where the capability is off nothing would pick the winner,
+        // so the campaign goes to everyone as an ordinary one.
+        $isAbTest = is_array($ab) && !empty($ab['enabled']) && Edition::can('ab_testing');
 
         if ($isAbTest && $effectiveCount >= 2) {
             $samplePct = max(10, min(50, (int) ($ab['sample_percentage'] ?? 20)));
@@ -315,7 +318,43 @@ final class CampaignService
         }
     }
 
+    /**
+     * The name of the database lock that lets one run at a time queue a campaign. Locks are shared by every database of the
+     * server, so the name carries a short digest of this database's name.
+     */
+    public static function queueingLockName(PDO $pdo, int $campaignId): string
+    {
+        $database = (string) $pdo->query('SELECT DATABASE()')->fetchColumn();
+
+        return 'ms_queueing_' . substr(md5($database), 0, 12) . '_' . $campaignId;
+    }
+
+    /**
+     * One run at a time per campaign. What is still to be queued is worked out from what the queue table already holds, and the
+     * table has no unique key per recipient, so two runs that overlap (a worker that outlived the lifetime of the worker lock,
+     * a second worker path, or a run that starts while the database still finishes an INSERT of a killed one) would queue the
+     * same recipients twice. The lock belongs to the database session: it is gone when the run ends or its process dies, and a
+     * run that finds it taken leaves the campaign to the next one (queueing_done stays 0, as it does when the budget runs out).
+     */
     private static function continueQueueingOneCampaign(PDO $pdo, int $campaignId, int $deadline): void
+    {
+        $lock = self::queueingLockName($pdo, $campaignId);
+        $taken = $pdo->prepare('SELECT GET_LOCK(:name, 0)');
+        $taken->execute(['name' => $lock]);
+        if ((int) $taken->fetchColumn() !== 1) {
+            return;
+        }
+
+        try {
+            self::continueQueueingLocked($pdo, $campaignId, $deadline);
+        } finally {
+            $release = $pdo->prepare('SELECT RELEASE_LOCK(:name)');
+            $release->execute(['name' => $lock]);
+            $release->fetchColumn();
+        }
+    }
+
+    private static function continueQueueingLocked(PDO $pdo, int $campaignId, int $deadline): void
     {
         $campaign = self::loadCampaign($pdo, $campaignId);
         $snapshot = Json::decode((string) ($campaign['segment_filter'] ?? '{}'));

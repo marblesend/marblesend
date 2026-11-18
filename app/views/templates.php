@@ -169,7 +169,7 @@
 
                 <!-- 4. Template Cards -->
                 <template x-for="t in filteredTemplates" :key="t.id">
-                    <div @click="selectTemplate(t)"
+                    <div @click="$event.defaultPrevented || selectTemplate(t)"
                          :class="selectedId === t.id
                             ? 'bg-surface-container-high border-primary/50 ring-1 ring-primary/30 shadow-sm'
                             : 'bg-surface-container-low hover:bg-surface-container-high border-outline-variant/30 hover:border-outline-variant/70'"
@@ -191,7 +191,7 @@
                                     </svg>
                                 </button>
 <?php else: ?>
-                                <button type="button" @click.stop data-pro-gate="template_duplicate"
+                                <button type="button" @click.prevent data-pro-gate="template_duplicate"
                                         class="px-1 py-0.5 rounded hover:bg-surface-bright text-on-surface-variant transition-all inline-flex items-center gap-1" title="<?= htmlspecialchars(__('templates.duplicate_btn'), ENT_QUOTES, 'UTF-8') ?>">
                                     <span class="sr-only"><?= htmlspecialchars(__('templates.duplicate_btn'), ENT_QUOTES, 'UTF-8') ?></span>
                                     <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-tertiary/10 text-tertiary border border-tertiary/40"><?= htmlspecialchars(__('edition.badge_pro'), ENT_QUOTES, 'UTF-8') ?></span>

@@ -1967,8 +1967,9 @@ $tabs = [
                 <?php if (!\App\Lib\DemoMode::enabled() && \App\Lib\Edition::installed() === \App\Lib\Edition::COMMUNITY): ?>
                 <div id="settings-cloud-addons-card" x-show="license.installed_edition === 'community'" x-cloak class="p-6 rounded-xl bg-surface-container border border-outline-variant flex flex-col gap-3">
                     <h3 class="text-base font-bold text-on-surface"><?= htmlspecialchars(__('edition.connect.title'), ENT_QUOTES, 'UTF-8') ?></h3>
-                    <template x-if="isUnregistered()">
+                    <template x-if="isUnregistered() || license.connect_retry">
                         <div class="flex flex-col gap-3">
+                            <p x-show="license.connect_retry" x-cloak role="status" class="text-sm text-on-surface max-w-xl"><?= htmlspecialchars(__('edition.connect.retry'), ENT_QUOTES, 'UTF-8') ?></p>
                             <p class="text-sm text-on-surface-variant max-w-xl"><?= htmlspecialchars(__('edition.connect.consent'), ENT_QUOTES, 'UTF-8') ?></p>
                             <div>
                                 <button type="button" id="settings-connect-community" @click="connectCommunity()" :disabled="connectingCommunity"
@@ -1979,7 +1980,7 @@ $tabs = [
                             </div>
                         </div>
                     </template>
-                    <template x-if="!isUnregistered() && license.license_type === 'community'">
+                    <template x-if="!isUnregistered() && !license.connect_retry && license.license_type === 'community'">
                         <p class="text-sm text-on-surface-variant"><?= htmlspecialchars(__('edition.connect.connected'), ENT_QUOTES, 'UTF-8') ?> <code class="font-mono text-on-surface">MS-COMM-****</code></p>
                     </template>
                 </div>
@@ -4637,6 +4638,8 @@ function settingsManager() {
                 await this.loadLicenseStatus();
             } catch (err) {
                 MarbleSend.toast(err.message || <?= json_encode(__('common.error_generic'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_THROW_ON_ERROR) ?>, 'error');
+                // The attempt may have left a record (the card then says so and offers Connect again): show it now, not after a reload.
+                try { await this.loadLicenseStatus(); } catch (ignored) { /* the toast above is the answer */ }
             } finally {
                 this.connectingCommunity = false;
             }
