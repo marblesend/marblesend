@@ -419,7 +419,8 @@ final class LicenseService
 
         $response = $this->callRemote('/v1/license/register-community', [
             'product' => self::PRODUCT,
-            'domain' => $domain,
+            // As configured, not normalized: the server proves control of the address it is given and requires the same host here.
+            'domain' => $this->configuredHost(),
             'app_url' => $appUrl,
             'challenge_id' => $challenge['id'],
             'nonce_sha256' => hash('sha256', $challenge['nonce']),
@@ -1175,11 +1176,24 @@ final class LicenseService
         return 'active';
     }
 
-    private function currentDomain(): string
+    /** The host of APP_URL as configured, in lower case: what the License Server fetches the Community proof from. */
+    private function configuredHost(): string
     {
         $host = parse_url((string) Config::get('APP_URL', ''), PHP_URL_HOST);
 
         return is_string($host) ? strtolower($host) : '';
+    }
+
+    /**
+     * The domain in the form the License Server binds it and signs it into a grant: lower case, without a trailing dot and
+     * without a leading "www.". A grant is accepted only for the domain the install holds, so the install has to keep the same
+     * form, or an address that begins with www. is refused its own license ("a grant for another domain").
+     */
+    private function currentDomain(): string
+    {
+        $host = rtrim($this->configuredHost(), '.');
+
+        return str_starts_with($host, 'www.') && strlen($host) > 4 ? substr($host, 4) : $host;
     }
 
     /**
