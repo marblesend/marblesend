@@ -44,7 +44,7 @@ The wizard checks your server, asks for the database login, creates the tables a
 | Hero and Columns blocks, theme customizer, Focus Studio, media library, premium templates, duplicate template | No | Yes |
 | Preview an email with the data of your real contacts | No | Yes |
 | Negative targeting, A/B tests, resend to unopened, link scanner | No | Yes |
-| Preference center, dynamic segments, list housekeeping | No | Yes |
+| Preference center, groups built from a campaign report, list housekeeping | No | Yes |
 | Drip autoresponders, automation rules, scheduled newsletters and feed or post digests | No | Yes |
 | Live open and click map, deliverability checker | No | Yes |
 | Passkey sign-in, outbound webhooks | No | Yes |
