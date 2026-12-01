@@ -93,6 +93,13 @@ $initialClass = $initialTheme === 'light' ? 'light' : 'dark';
             url(path) {
                 return this.basePath + path;
             },
+            // Starter templates carry {{logo_url}}, which the server fills when it renders an email. A preview built
+            // in the browser fills it with this installation's logo, as an absolute address because a srcdoc frame
+            // has no base address to resolve a relative one against.
+            fillLogoTag(html) {
+                const logo = window.location.origin + this.basePath + '/marblesend-icon.png';
+                return String(html || '').replace(/\{\{\s*logo_url\s*\}\}/g, logo);
+            },
             async apiFetch(path, options = {}) {
                 const headers = Object.assign({'X-CSRF-Token': this.csrfToken}, options.headers || {});
                 if (!(options.body instanceof FormData) && !headers['Content-Type']) {

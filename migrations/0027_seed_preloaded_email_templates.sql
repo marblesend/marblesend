@@ -28,7 +28,7 @@ INSERT IGNORE INTO cm_email_templates (id, name, subject, html_body) VALUES (
                     <table border="0" cellpadding="0" cellspacing="0">
                       <tr>
                         <td style="vertical-align:middle;padding-right:12px;">
-                          <img src="https://marblesend.com/marblesend-icon.png" width="34" height="34" alt="MarbleSend" style="display:block;border:0;border-radius:8px;outline:none;" />
+                          <img src="{{logo_url}}" width="34" height="34" alt="MarbleSend" style="display:block;border:0;border-radius:8px;outline:none;" />
                         </td>
                         <td style="vertical-align:middle;">
                           <span style="font-family:-apple-system,BlinkMacSystemFont,''Segoe UI'',Roboto,Helvetica,Arial,sans-serif;font-size:20px;font-weight:700;color:#ffffff;letter-spacing:-0.5px;">MarbleSend</span>
@@ -122,7 +122,7 @@ INSERT IGNORE INTO cm_email_templates (id, name, subject, html_body) VALUES (
                     <table border="0" cellpadding="0" cellspacing="0">
                       <tr>
                         <td style="vertical-align:middle;padding-right:12px;">
-                          <img src="https://marblesend.com/marblesend-icon.png" width="34" height="34" alt="MarbleSend" style="display:block;border:0;border-radius:8px;outline:none;" />
+                          <img src="{{logo_url}}" width="34" height="34" alt="MarbleSend" style="display:block;border:0;border-radius:8px;outline:none;" />
                         </td>
                         <td style="vertical-align:middle;">
                           <span style="font-family:-apple-system,BlinkMacSystemFont,''Segoe UI'',Roboto,Helvetica,Arial,sans-serif;font-size:20px;font-weight:700;color:#ffffff;letter-spacing:-0.5px;">MarbleSend</span>
@@ -243,7 +243,7 @@ INSERT IGNORE INTO cm_email_templates (id, name, subject, html_body) VALUES (
                     <table border="0" cellpadding="0" cellspacing="0">
                       <tr>
                         <td style="vertical-align:middle;padding-right:12px;">
-                          <img src="https://marblesend.com/marblesend-icon.png" width="34" height="34" alt="MarbleSend" style="display:block;border:0;border-radius:8px;outline:none;" />
+                          <img src="{{logo_url}}" width="34" height="34" alt="MarbleSend" style="display:block;border:0;border-radius:8px;outline:none;" />
                         </td>
                         <td style="vertical-align:middle;">
                           <span style="font-family:-apple-system,BlinkMacSystemFont,''Segoe UI'',Roboto,Helvetica,Arial,sans-serif;font-size:20px;font-weight:700;color:#ffffff;letter-spacing:-0.5px;">MarbleSend</span>
@@ -358,7 +358,7 @@ INSERT IGNORE INTO cm_email_templates (id, name, subject, html_body) VALUES (
                     <table border="0" cellpadding="0" cellspacing="0">
                       <tr>
                         <td style="vertical-align:middle;padding-right:12px;">
-                          <img src="https://marblesend.com/marblesend-icon.png" width="34" height="34" alt="MarbleSend" style="display:block;border:0;border-radius:8px;outline:none;" />
+                          <img src="{{logo_url}}" width="34" height="34" alt="MarbleSend" style="display:block;border:0;border-radius:8px;outline:none;" />
                         </td>
                         <td style="vertical-align:middle;">
                           <span style="font-family:-apple-system,BlinkMacSystemFont,''Segoe UI'',Roboto,Helvetica,Arial,sans-serif;font-size:20px;font-weight:700;color:#ffffff;letter-spacing:-0.5px;">MarbleSend</span>

@@ -7,6 +7,7 @@ namespace App\Services;
 use App\Lib\Config;
 use App\Lib\Crypto;
 use App\Lib\Db;
+use App\Lib\Edition;
 use App\Lib\Json;
 use Throwable;
 
@@ -41,16 +42,50 @@ final class AiCreditsService
      * "Field 'pack' is required". No return_url: the server always opens the vendor-hosted
      * checkout page (the payment provider only opens checkout on an approved domain and needs its script on the page).
      *
+     * `access_token` is the add-on token this install already holds, if any: after an upgrade from Community to Pro the
+     * License Server uses it to move the account bought on Community to the Pro license, so a new pack tops up that
+     * account instead of opening a second one whose new token would replace this one.
+     *
      * @return array<string,string>
      */
-    public static function checkoutBody(string $purchaseCode, string $pack): array
+    public static function checkoutBody(string $purchaseCode, string $pack, ?string $accessToken = null): array
     {
-        return [
+        return self::withAccessToken([
             'product' => 'marblesend',
             'addon_type' => 'ai_credits',
             'purchase_code' => $purchaseCode,
             'pack' => $pack,
-        ];
+        ], $accessToken);
+    }
+
+    /**
+     * Request body for POST /v1/addon/claim-starter. It carries the held add-on token for the same reason as
+     * checkoutBody(): an account bought on Community moves to the Pro license, and the claim is then refused as
+     * already active instead of creating a second account (free starter credits are for a new account only).
+     *
+     * @return array<string,string>
+     */
+    public static function claimStarterBody(string $purchaseCode, ?string $accessToken = null): array
+    {
+        return self::withAccessToken([
+            'product' => 'marblesend',
+            'addon_type' => 'ai_credits',
+            'purchase_code' => $purchaseCode,
+        ], $accessToken);
+    }
+
+    /**
+     * @param array<string,string> $body
+     *
+     * @return array<string,string>
+     */
+    private static function withAccessToken(array $body, ?string $accessToken): array
+    {
+        if ($accessToken !== null && $accessToken !== '') {
+            $body['access_token'] = $accessToken;
+        }
+
+        return $body;
     }
 
     /**
@@ -69,7 +104,7 @@ final class AiCreditsService
 
         $purchaseCode = $this->purchaseCodeForCheckout();
 
-        $body = self::checkoutBody($purchaseCode, $packageId ?? 'ai_100');
+        $body = self::checkoutBody($purchaseCode, $packageId ?? 'ai_100', $this->getAccessToken());
 
         try {
             $response = $this->callRemote('/v1/addon/checkout-session', $body);
@@ -227,11 +262,7 @@ final class AiCreditsService
             throw new AddonNotActivatedException('MarbleSend must be licensed before claiming free AI credits.');
         }
 
-        $body = [
-            'product' => 'marblesend',
-            'addon_type' => 'ai_credits',
-            'purchase_code' => $purchaseCode,
-        ];
+        $body = self::claimStarterBody($purchaseCode, $this->getAccessToken());
 
         $response = $this->callRemote('/v1/addon/claim-starter', $body);
         $accessToken = (string) ($response['access_token'] ?? '');
@@ -469,7 +500,9 @@ final class AiCreditsService
         $starter = $this->getStarterCredits($refreshRemote);
 
         return [
-            'balance' => $cached ?? $starter,
+            // Before the add-on account exists the page shows the starter credits the install will receive. An edition
+            // that receives none (Community, or a paused Pro) has nothing until it buys a pack, so it shows 0.
+            'balance' => $cached ?? (Edition::can('starter_credits_free') ? $starter : 0),
             'starter_credits' => $starter,
             'updated_at' => $updatedAt,
             'is_active' => $isActive,

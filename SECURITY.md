@@ -4,7 +4,7 @@
 
 Please report a suspected vulnerability privately and do not open a public issue.
 
-Send the report to: hello@marblesend.com
+Send the report to: security@marblesend.com
 
 Include the version, a description of the problem, the steps to reproduce it, and what an attacker could do with it. Remove any real passwords, keys or personal data from what you send.
 

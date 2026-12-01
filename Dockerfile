@@ -20,7 +20,7 @@ COPY migrations /usr/src/marblesend/migrations
 COPY vendor-lite /usr/src/marblesend/vendor-lite
 COPY storage /usr/src/marblesend/storage
 COPY tools /usr/src/marblesend/tools
-COPY worker.php migrate.php .htaccess DEPLOYMENT.md /usr/src/marblesend/
+COPY worker.php migrate.php .htaccess DEPLOYMENT.md LICENSE NOTICE.md TRADEMARK.md /usr/src/marblesend/
 RUN printf '%s\n' \
         '#!/bin/sh' \
         'set -e' \

@@ -112,6 +112,28 @@ final class LicenseController
     }
 
     /**
+     * Whether the release the License Server names is newer than the installed copy, decided here with Version (as the
+     * banner and ReleaseWatcher do), never by comparing the two strings: an installation may run code that is newer than
+     * the last published release (the vendor's own install after a deploy, or a preview tester), and a different version
+     * must not be offered as an update. `installed_is_newer` lets the card leave out a download of the older package.
+     *
+     * @param array<string,mixed> $info
+     *
+     * @return array{update_available: bool, installed_is_newer: bool}
+     */
+    public static function updateCheckFlags(string $current, array $info): array
+    {
+        $latest = is_string($info['latest_version'] ?? null) ? $info['latest_version'] : '';
+        // An answer without a valid version (or an install whose own version is unreadable) offers nothing either way.
+        $known = Version::normalize($latest) !== null && Version::normalize($current) !== null;
+
+        return [
+            'update_available' => $known && Version::isNewer($latest, $current),
+            'installed_is_newer' => $known && Version::isNewer($current, $latest),
+        ];
+    }
+
+    /**
      * @param array<string,string> $params
      */
     public function checkForUpdates(array $params): void
@@ -129,7 +151,7 @@ final class LicenseController
                 error_log('[LicenseController] could not record the update check: ' . $e->getMessage());
             }
 
-            Json::success(['current_version' => $current, ...$info]);
+            Json::success(['current_version' => $current, ...$info, ...self::updateCheckFlags($current, $info)]);
         } catch (LicenseServerException $e) {
             $status = $e->code() === 'license_required' ? 403 : 502;
             $code = $e->code() === 'license_required' ? 'LICENSE_REQUIRED' : 'LICENSE_SERVER_ERROR';

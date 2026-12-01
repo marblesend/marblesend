@@ -5,6 +5,7 @@ The name "MarbleSend", the MarbleSend logo and the marblesend.com domain names a
 ## What you may do
 
 - Install, run and modify MarbleSend Community for yourself or your organization, and say truthfully that your installation runs MarbleSend.
+- Share unmodified copies of MarbleSend Community under its own name, for example the official package or a mirror of this repository, as long as you do not suggest that you are MarbleSend or that MarbleSend supports your copy.
 - Refer to MarbleSend by name to describe compatibility, for example "works with MarbleSend", as long as it does not suggest that your product is made, approved or supported by MarbleSend.
 - Keep the attribution line that the program shows, as described in `NOTICE.md`.
 
@@ -17,8 +18,8 @@ If you distribute a modified version of MarbleSend to other people, whether free
 - not use the marblesend.com domain names for it, and
 - make it clear that it is a separate project.
 
-The attribution line described in `NOTICE.md` stays, because it is an author attribution required by the license terms and not a use of the name as a brand.
+A renamed version keeps the author attribution described in `NOTICE.md`, in the form "Based on MarbleSend". That line credits the original authors; it is not a use of the name as a brand, and it does not make your project part of MarbleSend.
 
 ## Questions
 
-For permission to use the name or the logo in another way, write to the address in `SECURITY.md` once it is published, or open an issue that asks for the trademark contact.
+For permission to use the name or the logo in another way, write to hello@marblesend.com.

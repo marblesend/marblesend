@@ -2082,7 +2082,7 @@ $tabs = [
                             <p x-show="updateCheckResult.error" class="text-error" x-text="updateCheckResult.error"></p>
                             <div class="flex gap-4">
                                 <a x-show="canUpdateNow()" href="<?= htmlspecialchars(\App\Lib\Url::to('/update'), ENT_QUOTES, 'UTF-8') ?>" id="settings-update-now-row" class="text-primary text-xs font-bold hover:underline"><?= htmlspecialchars(__('update.cta'), ENT_QUOTES, 'UTF-8') ?></a>
-                                <a x-show="updateCheckResult.download_url && !updateCheckResult.in_refund_window" :href="updateCheckResult.download_url" target="_blank" rel="noopener" class="text-primary text-xs font-bold hover:underline"><?= htmlspecialchars(__('settings.license.update_download'), ENT_QUOTES, 'UTF-8') ?></a>
+                                <a x-show="updateCheckResult.download_url && !updateCheckResult.in_refund_window && !updateCheckResult.installed_is_newer" :href="updateCheckResult.download_url" target="_blank" rel="noopener" class="text-primary text-xs font-bold hover:underline"><?= htmlspecialchars(__('settings.license.update_download'), ENT_QUOTES, 'UTF-8') ?></a>
                                 <a x-show="!updateCheckResult.error && updateCheckResult.latest_version" :href="<?= htmlspecialchars(json_encode(\App\Lib\Url::to('/changelog'), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR), ENT_QUOTES, 'UTF-8') ?> + '#v' + updateCheckResult.latest_version" class="text-primary text-xs font-bold hover:underline"><?= htmlspecialchars(__('settings.license.update_changelog'), ENT_QUOTES, 'UTF-8') ?></a>
                             </div>
                             <p x-show="updateCheckResult.download_url && updateCheckResult.in_refund_window" class="w-full text-xs text-on-surface-variant" x-text="refundDownloadNote()"></p>
@@ -4743,13 +4743,15 @@ function settingsManager() {
         // "Update now" belongs to a newer release the installed copy may update to by itself (the relay's update policy decides).
         canUpdateNow() {
             const r = this.updateCheckResult;
-            if (!r || r.error || !r.latest_version || r.latest_version === r.current_version) return false;
+            if (!r || r.error || r.update_available !== true) return false;
             return r.update_policy === 'external_update' || r.update_policy === 'all';
         },
         updateCheckMessage() {
             if (!this.updateCheckResult || this.updateCheckResult.error) return '';
             const r = this.updateCheckResult;
-            if (r.latest_version && r.latest_version !== r.current_version) {
+            // Newer or not is decided by the server with Version (update_available), never by comparing the strings: an
+            // install that runs a newer version than the last published release must not be offered the older one.
+            if (r.update_available === true) {
                 if (r.update_policy === 'major_not_covered') {
                     return this.licenseMajorNotCoveredTemplate.replace(':version', r.latest_version);
                 }

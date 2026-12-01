@@ -102,6 +102,13 @@ final class TemplateEngine
             return $unsubscribeUrl;
         }
 
+        // The logo of the starter templates comes from this installation, never from another site: the address is
+        // built from APP_URL when the mail is rendered, so a template stays valid after the domain changes.
+        // It is escaped for the HTML attribute it sits in, as TransactionalEmailTheme does.
+        if ($key === 'logo_url') {
+            return htmlspecialchars(self::logoUrl(), ENT_QUOTES, 'UTF-8');
+        }
+
         if ($key === 'preferences_link' || $key === 'preferences_url') {
             return self::preferencesUrlFromUnsubscribeUrl($unsubscribeUrl);
         }
@@ -239,6 +246,21 @@ final class TemplateEngine
         $appUrl = rtrim((string) Config::get('APP_URL', ''), '/');
 
         return $appUrl . '/unsubscribe.php?token=' . urlencode((string) $token);
+    }
+
+    /**
+     * Address of the logo shipped in this application's public folder, as a recipient's mail program loads it.
+     * Built like the unsubscribe address, from APP_URL. Empty when APP_URL is not an absolute http(s) address: a
+     * relative address resolves in no mail program, so callers leave the image out (or keep an empty source).
+     */
+    public static function logoUrl(): string
+    {
+        $appUrl = rtrim((string) Config::get('APP_URL', ''), '/');
+        if (preg_match('#^https?://[^/\s]+#i', $appUrl) !== 1) {
+            return '';
+        }
+
+        return $appUrl . '/marblesend-icon.png';
     }
 
     public static function preferencesUrlFromUnsubscribeUrl(string $unsubscribeUrl): string

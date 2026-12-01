@@ -74,8 +74,10 @@ final class SmtpProfileController
                  VALUES (:label, :provider_type, :sender_mode, :host, :port, :secure, :username, :password_enc, :from_name, :from_email, :rate_limit_sec, :daily_send_cap, :is_default)',
             );
             $stmt->execute($this->bindValues($input, $passwordEnc));
+            $newId = (int) $pdo->lastInsertId();
+            self::keepOneDefault($pdo, $newId);
 
-            return (int) $pdo->lastInsertId();
+            return $newId;
         });
 
         Json::success(['id' => $id], 201);
@@ -170,6 +172,7 @@ final class SmtpProfileController
                  WHERE id=:id',
             );
             $stmt->execute([...$this->bindValues($input, $passwordEnc), 'id' => $id]);
+            self::keepOneDefault($pdo, $id);
         });
 
         Json::success(['id' => $id]);
@@ -332,6 +335,20 @@ final class SmtpProfileController
             'daily_send_cap' => isset($input['daily_send_cap']) && $input['daily_send_cap'] !== null ? (int) $input['daily_send_cap'] : null,
             'is_default' => !empty($input['is_default']) ? 1 : 0,
         ];
+    }
+
+    /**
+     * Campaigns, the Cloud Relay card and the domain settings follow the default profile, so a list with profiles always
+     * keeps one. When a save leaves none (the first profile saved without the box ticked, or the only default profile
+     * saved with the box unticked, which a click on the already ticked box does), the profile just saved stays or
+     * becomes the default.
+     */
+    private static function keepOneDefault(\PDO $pdo, int $savedId): void
+    {
+        if ((int) $pdo->query('SELECT COUNT(*) FROM cm_smtp_profiles WHERE is_default = 1')->fetchColumn() > 0) {
+            return;
+        }
+        $pdo->prepare('UPDATE cm_smtp_profiles SET is_default = 1 WHERE id = :id')->execute(['id' => $savedId]);
     }
 
     /**

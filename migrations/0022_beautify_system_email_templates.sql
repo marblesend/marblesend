@@ -4,7 +4,9 @@
 --
 -- migrate.php, the installer and the in-app updater re-apply every file on every run, so this must not touch a
 -- template that was already updated: cm_email_templates.updated_at is NULL for the seeded row (migration 0014) and is
--- set by the first UPDATE of the row (ON UPDATE CURRENT_TIMESTAMP), including an edit made in the app.
+-- set by an edit made in the app (ON UPDATE CURRENT_TIMESTAMP). This statement keeps updated_at as it was, so a seeded
+-- row stays "never updated", and a repeated run writes the same text and changes nothing. The logo is the {{logo_url}}
+-- tag, which is filled with this installation's address when an email is rendered (see migration 0037).
 
 -- re-run safe: only the seeded, never-updated row matches (updated_at IS NULL); an edited or already updated one is kept
 UPDATE cm_email_templates
@@ -30,7 +32,7 @@ SET html_body = '<!DOCTYPE html>
                     <table border="0" cellpadding="0" cellspacing="0">
                       <tr>
                         <td style="vertical-align:middle;padding-right:12px;">
-                          <img src="https://marblesend.com/marblesend-icon.png" width="34" height="34" alt="MarbleSend" style="display:block;border:0;border-radius:8px;outline:none;" />
+                          <img src="{{logo_url}}" width="34" height="34" alt="MarbleSend" style="display:block;border:0;border-radius:8px;outline:none;" />
                         </td>
                         <td style="vertical-align:middle;">
                           <span style="font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Helvetica,Arial,sans-serif;font-size:20px;font-weight:700;color:#ffffff;letter-spacing:-0.5px;">MarbleSend</span>
@@ -95,5 +97,6 @@ SET html_body = '<!DOCTYPE html>
     </tr>
   </table>
 </body>
-</html>'
+</html>',
+    updated_at = updated_at
 WHERE id = 'confirm_subscription' AND updated_at IS NULL;

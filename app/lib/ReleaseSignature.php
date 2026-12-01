@@ -34,7 +34,7 @@ final class ReleaseSignature
     public const MAX_PATH_LENGTH = 200;
 
     /** Top-level paths an in-app update may write or remove. */
-    public const UPDATER_PATHS = ['app/', 'public/', 'migrations/', 'vendor-lite/', 'worker.php', 'migrate.php', 'tools/reset-admin.php'];
+    public const UPDATER_PATHS = ['app/', 'public/', 'migrations/', 'vendor-lite/', 'worker.php', 'migrate.php', 'tools/reset-admin.php', 'LICENSE', 'NOTICE.md', 'TRADEMARK.md'];
 
     /** Paths that only a fresh installation writes. They are signed like everything else but never touched by an update. */
     public const INSTALL_ONLY_PATHS = ['storage/', '.htaccess', 'DEPLOYMENT.md'];

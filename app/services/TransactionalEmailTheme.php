@@ -14,8 +14,6 @@ use App\Lib\Edition;
  */
 final class TransactionalEmailTheme
 {
-    public const LOGO_URL = 'https://marblesend.com/marblesend-icon.png';
-
     /**
      * Whether the "Powered by MarbleSend" attribution is shown (on the public sign-up pages and in the emails built here).
      * It always is on an edition without `remove_branding`, whatever is stored; with it, the stored choice
@@ -95,6 +93,12 @@ final class TransactionalEmailTheme
             : '');
 
         $contentHtml = $params['contentHtml'];
+        // The logo is served by this installation: a recipient's mail program asks this site for it, not marblesend.com.
+        // Without an absolute APP_URL there is no address a mail program could load, so the header shows the name only.
+        $logoUrl = htmlspecialchars(TemplateEngine::logoUrl(), ENT_QUOTES, 'UTF-8');
+        $logoImg = $logoUrl === ''
+            ? ''
+            : '<img src="' . $logoUrl . '" width="34" height="34" alt="MarbleSend" style="display:block;border:0;border-radius:8px;outline:none;" />';
 
         return <<<HTML
 <!DOCTYPE html>
@@ -120,7 +124,7 @@ final class TransactionalEmailTheme
                     <table border="0" cellpadding="0" cellspacing="0">
                       <tr>
                         <td style="vertical-align:middle;padding-right:12px;">
-                          <img src="https://marblesend.com/marblesend-icon.png" width="34" height="34" alt="MarbleSend" style="display:block;border:0;border-radius:8px;outline:none;" />
+                          {$logoImg}
                         </td>
                         <td style="vertical-align:middle;">
                           <span style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:20px;font-weight:700;color:#ffffff;letter-spacing:-0.5px;">MarbleSend</span>
@@ -570,7 +574,7 @@ HTML;
                     <table border="0" cellpadding="0" cellspacing="0">
                       <tr>
                         <td style="vertical-align:middle;padding-right:12px;">
-                          <img src="https://marblesend.com/marblesend-icon.png" width="34" height="34" alt="MarbleSend" style="display:block;border:0;border-radius:8px;outline:none;" />
+                          <img src="{{logo_url}}" width="34" height="34" alt="MarbleSend" style="display:block;border:0;border-radius:8px;outline:none;" />
                         </td>
                         <td style="vertical-align:middle;">
                           <span style="font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Helvetica,Arial,sans-serif;font-size:20px;font-weight:700;color:#ffffff;letter-spacing:-0.5px;">MarbleSend</span>

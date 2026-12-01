@@ -104,17 +104,18 @@ final class LicenseService
      * SPKI DER, base64-encoded, as registered in the License Server's D1
      * (44 bytes: 12-byte fixed Ed25519 SPKI header + 32-byte raw public
      * key) — the last 32 bytes are what sodium_crypto_sign_verify_detached()
-     * needs. This is the real production key for kid 2026-09-lgt-1
-     * (the License Server's signing-key-public.pem) — safe to hardcode: it
-     * is a public key, distributing it is the entire point.
+     * needs. This is the production key for kid 2026-11-lgt-2 (the License
+     * Server's current signing key) — safe to hardcode: it is a public key,
+     * distributing it is the entire point.
      *
-     * On key rotation: add the new kid here (keep the old one too, so
-     * already-issued still-valid grants signed by it keep verifying) in a
-     * future release. Never remove a kid while any live install could still
-     * hold a grant signed by it.
+     * The previous key (kid 2026-09-lgt-1) was retired on purpose and is no
+     * longer pinned: a grant that names it answers 'unknown_kid', is not
+     * applied, and the install keeps the last grant it verified. A later
+     * rotation that has to keep still-valid grants verifying adds the new kid
+     * here and keeps the old one for one release, then drops it.
      */
     private const PINNED_SIGNING_KEYS = [
-        '2026-09-lgt-1' => 'MCowBQYDK2VwAyEAPsslVSUH/d2kbE+rB+oIGibiDhRyXcVJ6qBRJ8sKzBE=',
+        '2026-11-lgt-2' => 'MCowBQYDK2VwAyEAB1XLEwQlGtyLVzJRJNDrBTW/G8EcUw/aaNU9qJXJvpM=',
     ];
 
     private const DEFAULT_GRACE_DAYS = 30;

@@ -1612,6 +1612,7 @@ function campaignManager() {
             body = body.replace(/\{\{\s*preferences_link\s*\}\}/g, '#preferences');
             body = body.replace(/\{\{\s*offer_url\s*\}\}/g, 'https://example.com/offer');
             body = body.replace(/\{\{\s*track_pixel\s*\}\}/g, '');
+            body = MarbleSend.fillLogoTag(body);
 
             const bgStyle = this.previewCanvasDark ? 'background-color: #191b23; color: #e1e2ec;' : 'background-color: #ffffff; color: #1f2937;';
 

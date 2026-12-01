@@ -6,7 +6,7 @@ It is free software under the GNU Affero General Public License, version 3 (see 
 
 ## What you need
 
-- PHP 8.2 or newer with these extensions: `pdo_mysql`, `openssl`, `mbstring`, `json`, `curl`, `simplexml`, `sodium` and `zip`. `intl` is optional.
+- PHP 8.2 or newer with these extensions: `pdo_mysql`, `openssl`, `mbstring`, `json`, `curl`, `simplexml` and `sodium`. `zip` is needed to install updates from the Update page, and `intl` is optional.
 - MariaDB 10.6 or newer, or MySQL 8.0 or newer.
 - A domain or subdomain whose document root is the `public` folder, served over HTTPS.
 - A cron job that runs `php worker.php` every minute (the setup wizard shows the exact line), or a web-cron service that calls the address the wizard shows.
@@ -22,13 +22,13 @@ export MARBLESEND_DB_PASSWORD='a long random password'
 docker compose up -d
 ```
 
-Then open `http://localhost:8080/migrate-web.php?setup=1`. The database host is `db`, the database name and user are `marblesend`. The application files and the database are on named volumes, so updates made from the Update page survive `docker compose up -d --force-recreate`.
+Then open `http://localhost:8080/migrate-web.php?setup=1`. The port listens on this machine only (127.0.0.1): put a reverse proxy with HTTPS in front of it, or set `MARBLESEND_BIND=0.0.0.0` to open it to the network. The database host is `db`, the database name and user are `marblesend`. The application files and the database are on named volumes, so updates made from the Update page survive `docker compose up -d --force-recreate`.
 
 **From this repository.** Clone it onto your server, point the document root at `public/`, make sure `storage/` and `app/config/` are writable by the web server, and open `https://your-domain/migrate-web.php?setup=1`.
 
-**From the zip package.** Download the Community package from the official download link on https://marblesend.com, upload it next to the `public` folder, extract it, and open the same setup address.
+**From the zip package.** Download `marblesend-ce-<version>.zip` from the latest release on the Releases page of this repository, upload it next to the `public` folder, extract it, and open the same setup address. Once you connect the installation to Cloud Add-ons (free), newer signed packages are offered on the Update page.
 
-The wizard checks your server, asks for the database login, creates the tables and the administrator account, and writes `app/config/config.php`. `DEPLOYMENT.md` explains every step, including shared hosting.
+The wizard checks your server, asks for the database login, creates the tables and the administrator account, and writes `app/config/config.php`. `DEPLOYMENT.md` explains every step, including shared hosting and Docker.
 
 ## Community and Pro
 
@@ -42,6 +42,7 @@ The wizard checks your server, asks for the database login, creates the tables a
 | Two-factor sign-in (authenticator app) and the in-app updater | Yes | Yes |
 | Cloud Add-ons: relay sending and AI credits, bought as packs | Yes | Yes |
 | Hero and Columns blocks, theme customizer, Focus Studio, media library, premium templates, duplicate template | No | Yes |
+| Preview an email with the data of your real contacts | No | Yes |
 | Negative targeting, A/B tests, resend to unopened, link scanner | No | Yes |
 | Preference center, dynamic segments, list housekeeping | No | Yes |
 | Drip autoresponders, automation rules, scheduled newsletters and feed or post digests | No | Yes |
@@ -62,8 +63,12 @@ After you upgrade, this folder holds the Pro files and is no longer updated with
 
 ## Updating Community
 
-From the Update page, or replace the files with the newest package and open the setup address once so that the database is brought up to date. If you installed from this repository, run `git pull` and then open the setup address once so that the database is brought up to date.
+From the Update page (it needs the installation to be connected to Cloud Add-ons, which is free; an unconnected installation asks nothing of MarbleSend), or replace the files with the newest package and open the setup address once so that the database is brought up to date. If you installed from this repository, run `git pull` and then open the setup address once so that the database is brought up to date.
+
+## If you change the code
+
+The GNU Affero General Public License also covers use over a network. If you run a modified version, the people who use it through the network, including the visitors of your public sign-up pages, must be offered the source code of your modified version, for example through a link on those pages. Running the program unchanged needs nothing extra. Renaming rules for a modified version you distribute are in `TRADEMARK.md`.
 
 ## Contributing and security
 
-See `CONTRIBUTING.md` for how to report a bug and send a change, `SECURITY.md` for reporting a vulnerability, and `TRADEMARK.md` for the use of the name and logo.
+See `CONTRIBUTING.md` for how to report a bug or suggest a change, `SECURITY.md` for reporting a vulnerability, and `TRADEMARK.md` for the use of the name and logo.

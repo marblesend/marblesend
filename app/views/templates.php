@@ -1632,7 +1632,7 @@ function templatesManager(initialView = 'templates') {
                 });
                 const data = res && res.data !== undefined ? res.data : res;
                 this.previewSubject = data.subject || this.form.subject;
-                this.previewHtml = data.html_body || this.form.html_body;
+                this.previewHtml = data.html_body || MarbleSend.fillLogoTag(this.form.html_body);
                 this.previewWarnings = Array.isArray(data.warnings) ? data.warnings : [];
                 this.previewContact = data.contact || { id: 0, name: '', email: '' };
             } catch (e) {
@@ -1653,7 +1653,7 @@ function templatesManager(initialView = 'templates') {
                            .replace(/\{\{\s*preferences_link\s*\}\}/g, '#')
                            .replace(/\{\{\s*preferences_url\s*\}\}/g, '#');
                 this.previewSubject = sub;
-                this.previewHtml = body;
+                this.previewHtml = MarbleSend.fillLogoTag(body);
                 this.previewContact = { id: contact.id || 0, name: nameVal, email: emailVal };
             }
         },
@@ -2682,9 +2682,9 @@ ${blocksHtml}
                     body: JSON.stringify({ subject: this.aiGenResult.subject, html_body: this.aiGenResult.html }),
                 });
                 const data = res && res.data !== undefined ? res.data : res;
-                this.aiGenPreviewHtml = data.html_body || this.aiGenResult.html;
+                this.aiGenPreviewHtml = data.html_body || MarbleSend.fillLogoTag(this.aiGenResult.html);
             } catch (e) {
-                this.aiGenPreviewHtml = this.aiGenResult.html;
+                this.aiGenPreviewHtml = MarbleSend.fillLogoTag(this.aiGenResult.html);
             }
         },
 
@@ -2743,11 +2743,11 @@ ${blocksHtml}
                 ]);
                 const beforeData = beforeRes && beforeRes.data !== undefined ? beforeRes.data : beforeRes;
                 const afterData = afterRes && afterRes.data !== undefined ? afterRes.data : afterRes;
-                this.aiEditBeforeHtml = beforeData.html_body || this.form.html_body;
-                this.aiEditAfterHtml = afterData.html_body || this.aiEditResult.html;
+                this.aiEditBeforeHtml = beforeData.html_body || MarbleSend.fillLogoTag(this.form.html_body);
+                this.aiEditAfterHtml = afterData.html_body || MarbleSend.fillLogoTag(this.aiEditResult.html);
             } catch (e) {
-                this.aiEditBeforeHtml = this.form.html_body;
-                this.aiEditAfterHtml = this.aiEditResult.html;
+                this.aiEditBeforeHtml = MarbleSend.fillLogoTag(this.form.html_body);
+                this.aiEditAfterHtml = MarbleSend.fillLogoTag(this.aiEditResult.html);
             }
         },
 

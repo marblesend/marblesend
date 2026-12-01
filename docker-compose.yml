@@ -5,6 +5,9 @@
 #   3. Open http://localhost:8080/migrate-web.php?setup=1 and follow the setup wizard.
 #      Database host: db   Database name: marblesend   User: marblesend   Password: the one from step 1
 #
+# The port listens on this machine only (127.0.0.1). Put a reverse proxy with HTTPS in front of it, or set
+# MARBLESEND_BIND=0.0.0.0 to open it to the network. MARBLESEND_PORT changes the port (default 8080).
+#
 # The application files and the database live on named volumes (app, db). Updating MarbleSend from its own Update page,
 # or upgrading to MarbleSend Pro, changes the files on the app volume and survives `docker compose up -d --force-recreate`.
 # Rebuilding the image does not replace files that are already on the app volume.
@@ -14,7 +17,7 @@ services:
     image: marblesend-community:local
     restart: unless-stopped
     ports:
-      - "${MARBLESEND_PORT:-8080}:80"
+      - "${MARBLESEND_BIND:-127.0.0.1}:${MARBLESEND_PORT:-8080}:80"
     volumes:
       - app:/var/www/html
     depends_on:
