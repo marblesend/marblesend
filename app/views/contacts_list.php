@@ -491,13 +491,18 @@ $groupPickerRequired = false;
 include __DIR__ . '/partials/group_picker.php'; ?>
                 <p class="text-[11px] text-on-surface-variant -mt-2"><?= htmlspecialchars(__('contacts.groups.import_hint'), ENT_QUOTES, 'UTF-8') ?></p>
 
+                <label class="flex items-start gap-2 text-xs text-on-surface">
+                    <input type="checkbox" x-model="importAttest" class="mt-0.5">
+                    <span><?= htmlspecialchars(__('contacts.import.attest_label'), ENT_QUOTES, 'UTF-8') ?><span x-show="attestRequired" x-cloak> *</span></span>
+                </label>
+
                 <div class="flex justify-end gap-3 pt-3 border-t border-outline-variant/40">
                     <button type="button" @click="importModalOpen = false"
                             class="px-4 py-2 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface text-sm font-medium">
                         <?= htmlspecialchars(__('common.cancel'), ENT_QUOTES, 'UTF-8') ?>
                     </button>
-                    <button type="submit" :disabled="importing"
-                            class="px-5 py-2 rounded-lg bg-primary hover:brightness-110 text-on-primary-container text-sm font-bold shadow-md">
+                    <button type="submit" :disabled="importing || (attestRequired && !importAttest)"
+                            class="px-5 py-2 rounded-lg bg-primary hover:brightness-110 text-on-primary-container text-sm font-bold shadow-md disabled:opacity-50 disabled:cursor-not-allowed">
                         <span x-text="importing ? <?= htmlspecialchars(json_encode(__('contacts_list.msg.importing'), JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), ENT_QUOTES, 'UTF-8') ?> : <?= htmlspecialchars(json_encode(__('contacts_list.msg.upload_import'), JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), ENT_QUOTES, 'UTF-8') ?>"></span>
                     </button>
                 </div>
@@ -549,6 +554,8 @@ function contactsList() {
         form: { email: '', name: '', tagsInput: '', groupIds: [] },
         importModalOpen: false,
         importGroupIds: [],
+        importAttest: false,
+        attestRequired: <?= json_encode(\App\Services\SesCompliancePolicy::isEnforced(), JSON_THROW_ON_ERROR) ?>,
         importing: false,
 
         async init() {
@@ -800,6 +807,7 @@ function contactsList() {
                 formData.append('map_name', 'name');
                 formData.append('map_tags', 'tags');
                 if (this.importGroupIds.length > 0) formData.append('group_ids', this.importGroupIds.join(','));
+                formData.append('attest', this.importAttest ? '1' : '0');
 
                 const res = await MarbleSend.apiFetch('/api/contacts/import', {
                     method: 'POST',
@@ -811,6 +819,7 @@ function contactsList() {
                 MarbleSend.toast(msg);
                 this.importModalOpen = false;
                 this.importGroupIds = [];
+                this.importAttest = false;
                 await Promise.all([this.fetchContacts(), this.fetchCounts(), this.fetchTags(), this.fetchGroups()]);
             } catch (err) {
                 MarbleSend.toast(err.message || <?= json_encode(__('contacts.msg.failed_to_import_csv'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_THROW_ON_ERROR) ?>, 'error');

@@ -72,7 +72,7 @@ final class ContactController
         } elseif ($result['created'] && $result['status'] === ContactStatus::ACTIVE) {
             ProHooks::enrollAutoresponder((int) $result['id']);
             ProHooks::dispatchRule('contact.subscribed', (int) $result['id'], ['source' => $consentSource]);
-            foreach ($groupIds as $gid) {
+            foreach ($groupIds ?? [] as $gid) {
                 ProHooks::dispatchRule('contact.group_added', (int) $result['id'], ['group_id' => $gid]);
             }
             foreach ($tags as $tagStr) {
