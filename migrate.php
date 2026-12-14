@@ -308,6 +308,7 @@ function installerCommit(array $state, string $root, string $appUrl, bool $devBy
             (string) $admin['hash'],
             (string) ($state['lang'] ?? 'en'),
             (string) ($admin['timezone'] ?? 'UTC'),
+            ($state['key_notice'] ?? false) === true,
         );
     } catch (\Throwable $e) {
         return $fail(null, 'installer.error.migration_failed', ['message' => $e->getMessage()]);
@@ -400,14 +401,19 @@ function installerFinalize(
     string $adminPasswordHash,
     string $language,
     string $timezone,
+    bool $keyNoticePending = false,
 ): void {
     $rows = [
         'admin_user' => ['email' => $adminEmail, 'password_hash' => $adminPasswordHash],
         'admin_language' => $language,
         'display_timezone' => $timezone,
         'worker_deadline_sec' => 55,
-        'install_completed' => true,
     ];
+    if ($keyNoticePending) {
+        // Installed without the wizard's key screen: the first admin login shows the key once (EncryptionKeyNotice).
+        $rows[\App\Lib\EncryptionKeyNotice::SETTING] = true;
+    }
+    $rows['install_completed'] = true;
 
     $upsert = $pdo->prepare(
         'INSERT INTO cm_settings (`key`, `value`) VALUES (:setting_key, :setting_value)
@@ -419,11 +425,102 @@ function installerFinalize(
     }
 }
 
+/**
+ * Installs without the browser wizard, for hosting panels that collect the details in their own form (one-click
+ * installers). Same checks and the same commit as the wizard (InstallerWizard validators, installerCommit()); the
+ * encryption key is generated here and shown once at the first admin login instead of on the wizard's key screen.
+ *
+ * $input: app_url (https), db_host, db_name, db_user, db_pass, admin_email, admin_password, and optionally language
+ * (default en), timezone (default UTC) and license (a Community install may leave it empty).
+ *
+ * @param array<string,mixed> $input
+ *
+ * @return array{ok:bool, error:?array{0:string, 1:array<string,string>}}
+ */
+function installerHeadless(array $input, string $root): array
+{
+    $fail = static fn (string $key, array $params = []): array => ['ok' => false, 'error' => [$key, $params]];
+
+    $configPath = $root . '/app/config/config.php';
+    if (is_file($configPath)) {
+        /** @var array<string,mixed> $existing */
+        $existing = require $configPath;
+        if (installerLockState($existing) !== 'open') {
+            return $fail('installer.error.already_installed');
+        }
+    }
+
+    $appUrl = rtrim(trim((string) ($input['app_url'] ?? '')), '/');
+    if (\App\Lib\AppOrigin::fromUrl($appUrl, false) === null) {
+        return $fail('installer.error.headless_app_url');
+    }
+
+    $language = (string) ($input['language'] ?? 'en');
+    if (!isset(\App\Lib\I18n::SUPPORTED_LANGUAGES[$language])) {
+        $language = 'en';
+    }
+
+    $license = trim((string) ($input['license'] ?? ''));
+    $errors = \App\Lib\InstallerWizard::validateLicense($license, false);
+    $db = \App\Lib\InstallerWizard::validateDatabase($input);
+    $password = (string) ($input['admin_password'] ?? '');
+    $admin = \App\Lib\InstallerWizard::validateAdmin([
+        'admin_email' => (string) ($input['admin_email'] ?? ''),
+        'admin_password' => $password,
+        'admin_password_confirm' => $password,
+        'timezone' => (string) ($input['timezone'] ?? 'UTC'),
+    ]);
+    $errors = [...$errors, ...$db['errors'], ...$admin['errors']];
+    if ($errors !== []) {
+        return ['ok' => false, 'error' => $errors[0]];
+    }
+
+    @mkdir($root . '/storage', 0775, true);
+    $lock = @fopen($root . '/storage/install.lock', 'c');
+    if ($lock === false || !flock($lock, LOCK_EX | LOCK_NB)) {
+        return $fail('installer.error.install_in_progress');
+    }
+
+    try {
+        $result = installerCommit([
+            'lang' => $language,
+            'license' => $license,
+            'db' => $db['values'],
+            'admin' => $admin['values'],
+            'key' => \App\Lib\InstallerWizard::generateKey(),
+            'key_notice' => true,
+        ], $root, $appUrl, false);
+    } finally {
+        flock($lock, LOCK_UN);
+        fclose($lock);
+    }
+
+    return $result['ok'] ? ['ok' => true, 'error' => null] : ['ok' => false, 'error' => $result['error']];
+}
+
 // --- CLI entrypoint -----------------------------------------------------
 // Only runs when this file is executed directly (`php migrate.php`), not
 // when required by public/migrate-web.php or tests.
 if (PHP_SAPI === 'cli' && isset($argv[0]) && realpath($argv[0]) === __FILE__) {
     require_once __DIR__ . '/app/bootstrap.php';
+
+    // `php migrate.php --install < details.json`: the headless install. The details come on stdin, never as arguments,
+    // so no password shows in the process list. Prints one JSON line; the encryption key is never printed.
+    if (in_array('--install', $argv, true)) {
+        $input = json_decode((string) stream_get_contents(STDIN), true);
+        if (!is_array($input)) {
+            fwrite(STDERR, "migrate.php --install: expected a JSON object on stdin.\n");
+            exit(2);
+        }
+        $result = installerHeadless($input, __DIR__);
+        $error = $result['error'];
+        echo json_encode([
+            'ok' => $result['ok'],
+            'error' => $error === null ? null : $error[0],
+            'message' => $error === null ? null : __($error[0], $error[1]),
+        ], JSON_UNESCAPED_SLASHES) . "\n";
+        exit($result['ok'] ? 0 : 1);
+    }
 
     if (!Db::isConfigured()) {
         fwrite(STDERR, "migrate.php: app/config/config.php not found or incomplete. Run the installer first (public/migrate-web.php).\n");

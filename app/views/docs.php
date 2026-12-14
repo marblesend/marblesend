@@ -621,6 +621,16 @@
                             <h4 class="text-sm font-bold text-white mt-1"><?= htmlspecialchars(__('docs.arch_04.card4_title'), ENT_QUOTES, 'UTF-8') ?></h4>
                             <p class="text-xs text-on-surface-variant mt-1 leading-relaxed"><?= htmlspecialchars(__('docs.arch_04.card4_desc'), ENT_QUOTES, 'UTF-8') ?></p>
                         </div>
+                        <div class="p-4 rounded-xl bg-surface-container-high border border-outline-variant/50 hover:border-primary/50 transition-colors">
+                            <span class="text-[10px] font-mono font-bold uppercase text-primary tracking-wider">SHOWN ONCE</span>
+                            <h4 class="text-sm font-bold text-white mt-1"><?= htmlspecialchars(__('docs.arch_04.card5_title'), ENT_QUOTES, 'UTF-8') ?></h4>
+                            <p class="text-xs text-on-surface-variant mt-1 leading-relaxed"><?= htmlspecialchars(__('docs.arch_04.card5_desc'), ENT_QUOTES, 'UTF-8') ?></p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-surface-container-high border border-outline-variant/50 hover:border-secondary/50 transition-colors">
+                            <span class="text-[10px] font-mono font-bold uppercase text-secondary tracking-wider">SETUP TOKEN</span>
+                            <h4 class="text-sm font-bold text-white mt-1"><?= htmlspecialchars(__('docs.arch_04.card6_title'), ENT_QUOTES, 'UTF-8') ?></h4>
+                            <p class="text-xs text-on-surface-variant mt-1 leading-relaxed"><?= htmlspecialchars(__('docs.arch_04.card6_desc'), ENT_QUOTES, 'UTF-8') ?></p>
+                        </div>
                     </div>
                 </div>
 

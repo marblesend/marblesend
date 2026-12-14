@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App;
 
 use App\Lib\Auth;
+use App\Lib\Db;
 use App\Lib\DemoMode;
 use App\Lib\Edition;
+use App\Lib\EncryptionKeyNotice;
 use App\Lib\Json;
 use App\Lib\Url;
 
@@ -113,6 +115,14 @@ final class Router
 
             if ($route['guard'] === self::GUARD_SESSION || $route['guard'] === self::GUARD_API) {
                 Auth::enforceCsrf($method);
+            }
+
+            // After a one-click install the encryption key has not been shown yet: admin pages wait for that page.
+            if ($route['guard'] === self::GUARD_SESSION && EncryptionKeyNotice::redirectsFrom($method, $path)
+                && EncryptionKeyNotice::pending(Db::pdo())) {
+                header('Location: ' . Url::to(EncryptionKeyNotice::PATH), true, 302);
+
+                return;
             }
 
             // After authentication and CSRF, before the controller class is resolved: a Pro route whose

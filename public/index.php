@@ -86,6 +86,7 @@ use App\Controllers\ContactController;
 use App\Controllers\DashboardController;
 use App\Controllers\DeliverabilityController;
 use App\Controllers\DocsController;
+use App\Controllers\EncryptionKeyController;
 use App\Controllers\FeedbackController;
 use App\Controllers\LicenseController;
 use App\Controllers\MediaController;
@@ -138,6 +139,9 @@ $router->session('GET', '/templates', DashboardController::class, 'templates');
 $router->session('GET', '/schedules', DashboardController::class, 'schedules');
 $router->session('GET', '/schedules/list', DashboardController::class, 'schedulesList');
 $router->session('GET', '/settings', DashboardController::class, 'settings');
+$router->session('GET', '/settings/encryption-key', EncryptionKeyController::class, 'show');
+$router->session('GET', '/settings/encryption-key/download', EncryptionKeyController::class, 'download');
+$router->session('POST', '/settings/encryption-key', EncryptionKeyController::class, 'confirm');
 $router->session('GET', '/feedback', DashboardController::class, 'feedback');
 
 // Updater (reachable only under the maintenance switch: see app/bootstrap.php)

@@ -290,6 +290,41 @@ final class InstallerWizard
         return $removed;
     }
 
+    /** Environment variable that, when set, protects the setup wizard with a token (Docker platforms, one-click hosts). */
+    public const SETUP_TOKEN_ENV = 'MARBLESEND_SETUP_TOKEN';
+
+    /**
+     * The setup token this server expects, from getenv(): null when none is configured (ordinary shared hosting, which
+     * has no environment variables), so the wizard runs as before. A platform that publishes the container on a public
+     * address before anyone has finished the setup sets it, and only someone who can read the platform's settings can
+     * then start the wizard.
+     */
+    public static function setupToken(string|false $env): ?string
+    {
+        $token = is_string($env) ? trim($env) : '';
+
+        return $token === '' ? null : $token;
+    }
+
+    /** Constant-time comparison of the token typed into the form with the configured one. */
+    public static function setupTokenMatches(string $expected, string $given): bool
+    {
+        return $expected !== '' && hash_equals($expected, trim($given));
+    }
+
+    /**
+     * The address the installation is set up with (APP_URL): the scheme of the request as the visitor saw it, the
+     * Host header, and the folder of the installer URL. $https comes from SecurityHeaders::isHttps(), so a site behind
+     * a TLS-terminating proxy (a Docker platform, a CDN) that forwards plain http with X-Forwarded-Proto: https is
+     * stored as https; reading only $_SERVER['HTTPS'] stored http there, which the app then refuses outside local
+     * development. The header can only turn http into https, never the other way round.
+     */
+    public static function appUrl(string $host, string $selfUrl, bool $https): string
+    {
+        return ($https ? 'https' : 'http') . '://' . ($host !== '' ? $host : 'localhost')
+            . rtrim(dirname((string) strtok($selfUrl, '?')), '/');
+    }
+
     /**
      * Fresh 32-byte AES-256-GCM key in the same format installerGenerateEncryptionKey() writes to config.php.
      */

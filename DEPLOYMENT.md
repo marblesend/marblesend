@@ -88,6 +88,20 @@ This starts the application, a worker that runs every minute, and a MariaDB data
 
 To send real campaigns, serve the installation on a public domain over HTTPS (for example behind a reverse proxy) and run the installer on that address: the links in your emails use the address the installation was set up with.
 
+### 3d. Docker platforms and hosting panels
+
+**Locking the setup wizard.** When the installation is reachable on a public address before you finish the setup (a Docker hosting platform, for example), set the environment variable `MARBLESEND_SETUP_TOKEN` to a long random value. The setup wizard then asks for that value first and shows nothing else until it is typed. Without the variable the wizard opens as usual.
+
+**Behind a proxy that ends HTTPS.** The setup wizard reads the `X-Forwarded-Proto` header, so an installation behind such a proxy is set up with its `https://` address. The application works only over HTTPS: give it a domain with a certificate before you sign in.
+
+**Installing without the wizard.** A hosting panel that collects the details in its own form can run the installer from the command line. The details are read as JSON from standard input, never from the command line, so no password shows in the process list:
+
+```
+php migrate.php --install < details.json
+```
+
+`details.json` holds `app_url` (the full `https://` address), `db_host`, `db_name`, `db_user`, `db_pass`, `admin_email` and `admin_password` (12 characters or more), and optionally `language` (default `en`), `timezone` (default `UTC`). The command prints one line of JSON: `{"ok":true,...}`, or `"ok":false` with an `error` code and a `message`; it exits with 0 on success. It refuses to run on an installation that is already complete. It checks and installs exactly what the wizard does, except that it cannot show the encryption key: the first time the administrator signs in, MarbleSend shows the key once and asks them to confirm they saved it.
+
 ---
 
 ## 4. Setting Up the Background Worker (Cron)

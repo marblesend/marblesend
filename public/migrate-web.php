@@ -96,6 +96,29 @@ if (is_string($wizard['lang'])) {
     \App\Lib\I18n::init($wizard['lang']);
 }
 
+// Setup token: when the platform sets MARBLESEND_SETUP_TOKEN, nothing of the wizard is shown until the token is typed
+// once in the browser's setup session. Without the variable (ordinary hosting) this block does nothing.
+$setupToken = InstallerWizard::setupToken(getenv(InstallerWizard::SETUP_TOKEN_ENV));
+if ($setupToken !== null && ($wizard['token_ok'] ?? false) !== true) {
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['step'] ?? '') === 'setup_token') {
+        installerCheckCsrf((string) $wizard['csrf']);
+        if (InstallerWizard::setupTokenMatches($setupToken, (string) ($_POST['setup_token'] ?? ''))) {
+            session_regenerate_id(true);
+            $wizard['token_ok'] = true;
+        } else {
+            usleep(500000); // half a second per wrong guess
+            $_SESSION['install_flash'] = ['errors' => [['installer.error.setup_token', []]]];
+        }
+        header('Location: ' . installerSelfUrl());
+        exit;
+    }
+
+    $flash = $_SESSION['install_flash'] ?? ['errors' => []];
+    unset($_SESSION['install_flash']);
+    installerRenderTokenForm((string) $wizard['csrf'], (array) ($flash['errors'] ?? []));
+    exit;
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     installerCheckCsrf((string) $wizard['csrf']);
 
@@ -159,7 +182,7 @@ function installerStartSession(): void
     session_set_cookie_params([
         'httponly' => true,
         'samesite' => 'Lax',
-        'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+        'secure' => \App\Lib\SecurityHeaders::isHttps(),
     ]);
     session_start();
 }
@@ -478,11 +501,14 @@ function installerInstall(array &$wizard, string $root, int $now): array
             }
         }
 
-        $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
         // From the path the buyer used (see installerSelfUrl()), not SCRIPT_NAME: behind the root .htaccess rewrite
-        // SCRIPT_NAME is /public/migrate-web.php, which would put "/public" into every link the app builds.
-        $appUrl = $scheme . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost')
-            . rtrim(dirname((string) strtok(installerSelfUrl(), '?')), '/');
+        // SCRIPT_NAME is /public/migrate-web.php, which would put "/public" into every link the app builds. The scheme
+        // follows a TLS-terminating proxy (see InstallerWizard::appUrl()).
+        $appUrl = InstallerWizard::appUrl(
+            (string) ($_SERVER['HTTP_HOST'] ?? ''),
+            installerSelfUrl(),
+            \App\Lib\SecurityHeaders::isHttps()
+        );
 
         $result = installerCommit($wizard, $root, $appUrl, installerIsDevBypass());
     } finally {
@@ -695,6 +721,36 @@ function installerRenderStep(array $wizard, array $errors, string $root): void
     }
 
     installerRenderPage(__('installer.title'), installerCard($heading, $intro, $errorHtml . $body), $step);
+}
+
+/**
+ * The one screen shown before the wizard when a setup token is configured. The token itself is never echoed back.
+ *
+ * @param list<array{0:string,1:array<string,mixed>}> $errors
+ */
+function installerRenderTokenForm(string $csrf, array $errors): void
+{
+    $errorHtml = '';
+    foreach ($errors as [$key, $params]) {
+        $errorHtml .= '<li>' . h(__((string) $key, (array) $params)) . '</li>';
+    }
+    if ($errorHtml !== '') {
+        $errorHtml = '<ul class="inst-notice inst-notice-bad" role="alert">' . $errorHtml . '</ul>';
+    }
+
+    $body = $errorHtml . '<form method="post" action="' . h(installerSelfUrl()) . '" class="inst-form" autocomplete="off">'
+        . '<input type="hidden" name="setup" value="1"><input type="hidden" name="step" value="setup_token">'
+        . '<input type="hidden" name="csrf" value="' . h($csrf) . '">'
+        . '<label class="inst-field"><span>' . h(__('installer.token.label')) . '</span>'
+        . '<input type="password" name="setup_token" required autofocus autocomplete="off" spellcheck="false"></label>'
+        . '<div class="inst-footer"><span></span><span class="inst-footer-end"><button type="submit" class="inst-btn inst-btn-primary">'
+        . h(__('installer.token.continue')) . '</button></span></div></form>';
+
+    installerRenderPage(
+        __('installer.title'),
+        installerCard(__('installer.token.heading'), __('installer.token.intro', ['variable' => InstallerWizard::SETUP_TOKEN_ENV]), $body),
+        'language',
+    );
 }
 
 function installerCard(string $heading, string $intro, string $bodyHtml): string
