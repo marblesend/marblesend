@@ -192,6 +192,7 @@ final class DemoMode
         'POST /api/settings/turnstile',
         'POST /api/auth/passkey-options',
         'POST /api/auth/passkey-verify',
+        'POST /api/internal/system-mail',
         'POST /api/security/passkeys/register-options',
         'POST /api/security/passkeys/register-verify',
         'DELETE /api/security/passkeys/:id',

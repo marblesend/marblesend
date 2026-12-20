@@ -8,6 +8,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../app/bootstrap.php';
 
 use App\Lib\ClientIp;
+use App\Lib\Edition;
 use App\Lib\I18n;
 use App\Lib\SecurityHeaders;
 use App\Lib\Url;
@@ -235,7 +236,7 @@ $initialClass = $themeCookie === 'light' ? 'light' : 'dark';
     <?php if (TransactionalEmailTheme::showAttribution()): ?>
     <footer class="mt-8 pt-4 border-t border-outline-variant/40 text-center">
         <p class="text-[11px] text-on-surface-variant font-mono">
-            <?= str_replace(':brand', '<a href="https://marblesend.com" target="_blank" rel="noopener" class="text-primary font-bold hover:underline">MarbleSend</a>', htmlspecialchars(__('edition.powered_by'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')) ?>
+            <?= str_replace(':brand', '<a href="' . Edition::ATTRIBUTION_URL . '" target="_blank" rel="noopener" class="text-primary font-bold hover:underline">MarbleSend</a>', htmlspecialchars(__('edition.powered_by'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')) ?>
         </p>
     </footer>
     <?php endif; ?>

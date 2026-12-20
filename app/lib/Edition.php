@@ -31,6 +31,7 @@ final class Edition
 
     public const PRO_PRICE_LABEL = '$59';
     public const UPGRADE_URL = 'https://marblesend.com/';
+    public const ATTRIBUTION_URL = 'https://marblesend.com/en/powered-by/';
 
     /** Capabilities available in both editions. */
     public const COMMUNITY_CAPABILITIES = [

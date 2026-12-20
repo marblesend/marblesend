@@ -136,7 +136,7 @@ Some shared hosting plans allow a job only every 5 or 15 minutes. If yours does,
 
 1. **Check the worker** in **Settings → System**.
 2. **Add an SMTP profile** in **Settings → SMTP**, then use the test button to send yourself an email.
-3. **Optional: API keys.** In **Settings → API & Webhooks**, create a key with only the scopes it needs, for example `contacts:write` for a signup form or the MarbleSend Forms plugin for WordPress.
+3. **Optional: API keys.** In **Settings → API & Webhooks**, create a key with only the scopes it needs, for example `contacts:write` for a signup form or the [MarbleSend Forms](https://wordpress.org/plugins/marblesend-forms/) plugin for WordPress.
 4. **Optional: AI writing assistant.** Add your own provider in **Settings → AI Providers** (base URL, API key and a model ID). MarbleSend does not resell AI access, and nothing requires it. Check every generated draft before you send it.
 
 ---

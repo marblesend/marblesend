@@ -7,6 +7,6 @@ declare(strict_types=1);
 // Lives under app/ (not a root VERSION file) because both the buyer zip and
 // delta deploys ship app/ and public/ only.
 return [
-    'version' => '1.10.7',
-    'released' => '2026-12-14',
+    'version' => '1.10.8',
+    'released' => '2026-12-20',
 ];

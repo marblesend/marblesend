@@ -6523,6 +6523,18 @@ foreach ($docSetupSteps as $step):
                         <?= htmlspecialchars(__('docs.forms.prereq.desc'), ENT_QUOTES, 'UTF-8') ?>
                     </p>
 
+                    <!-- Official WordPress.org & Manual ZIP Action Row -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <a href="https://wordpress.org/plugins/marblesend-forms/" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary hover:bg-primary-container text-on-primary text-xs font-bold transition-colors">
+                            <span><?= htmlspecialchars(__('docs.forms.prereq.wporg_btn'), ENT_QUOTES, 'UTF-8') ?></span>
+                        </a>
+                        <a href="https://marblesend.com/download/marblesend-forms.zip" rel="noopener" download
+                           class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container hover:bg-surface-bright text-on-surface text-xs font-semibold border border-outline-variant transition-colors">
+                            <span><?= htmlspecialchars(__('docs.forms.prereq.zip_btn'), ENT_QUOTES, 'UTF-8') ?></span>
+                        </a>
+                    </div>
+
                     <!-- Explanatory Box: Where Settings Appear in wp-admin vs MarbleSend -->
                     <div class="p-4 rounded-xl bg-surface-container-lowest border border-[#06b6d4]/30 space-y-2">
                         <div class="flex items-center gap-2">

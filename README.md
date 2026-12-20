@@ -35,7 +35,7 @@ The wizard checks your server, asks for the database login, creates the tables a
 | | Community | Pro |
 |---|---|---|
 | Contacts, groups, tags, CSV import and export, personal-data export | Yes | Yes |
-| Hosted sign-up pages and the forms plugin API | Yes | Yes |
+| Hosted sign-up pages and API for the [MarbleSend Forms](https://wordpress.org/plugins/marblesend-forms/) WordPress plugin | Yes | Yes |
 | Email editor: HTML code editor and the core visual blocks | Yes | Yes |
 | Broadcast campaigns with open and click tracking | Yes | Yes |
 | AI writing assistant with your own provider key | Yes | Yes |

@@ -2181,14 +2181,19 @@ $tabs = [
             </div>
         </template>
 
-        <!-- WordPress companion plugin download. A plain link, so it stays visible even when the license status cannot be loaded. -->
+        <!-- WordPress companion plugin links. Plain links, so they stay visible even when the license status cannot be loaded. -->
         <div class="bg-surface-container border border-outline-variant rounded-xl overflow-hidden" id="settings-wp-plugin">
             <div class="px-6 md:px-8 py-5 flex flex-col gap-3">
                 <p class="text-sm font-bold text-on-surface"><?= htmlspecialchars(__('settings.license.wp_plugin.title'), ENT_QUOTES, 'UTF-8') ?></p>
                 <p class="text-sm text-on-surface-variant leading-relaxed"><?= htmlspecialchars(__('settings.license.wp_plugin.desc'), ENT_QUOTES, 'UTF-8') ?></p>
                 <div class="flex flex-wrap items-center gap-4">
+                    <a href="<?= htmlspecialchars(\App\Lib\Url::pluginWordPressOrg(), ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary-container text-on-primary text-sm font-bold rounded-lg transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                        <span><?= htmlspecialchars(__('settings.license.wp_plugin.wporg'), ENT_QUOTES, 'UTF-8') ?></span>
+                    </a>
                     <a href="<?= htmlspecialchars(\App\Lib\Url::pluginDownload(), ENT_QUOTES, 'UTF-8') ?>" rel="noopener" download
-                       class="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 hover:bg-primary/20 text-primary text-sm font-bold rounded-lg border border-primary/30 transition-colors">
+                       class="inline-flex items-center gap-2 px-4 py-2 bg-surface-container-high hover:bg-surface-bright text-on-surface text-sm font-semibold rounded-lg border border-outline-variant transition-colors">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
                         <span><?= htmlspecialchars(__('settings.license.wp_plugin.download'), ENT_QUOTES, 'UTF-8') ?></span>
                     </a>

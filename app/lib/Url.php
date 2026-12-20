@@ -99,6 +99,14 @@ final class Url
     }
 
     /**
+     * Official WordPress.org Plugin Directory listing for MarbleSend Forms.
+     */
+    public static function pluginWordPressOrg(): string
+    {
+        return 'https://wordpress.org/plugins/marblesend-forms/';
+    }
+
+    /**
      * Where the free WordPress companion plugin (marblesend-forms.zip) is downloaded from.
      * Not tied to a release of this application: the file is published with the marblesend.com site.
      */

@@ -84,7 +84,7 @@ final class TransactionalEmailTheme
         $footerHtml = $params['footerHtml'] ?? (self::showAttribution()
             ? (
                 '<p style="margin:0 0 6px 0;font-size:12px;color:#64748b;">'
-                . 'Sent from your <a href="https://marblesend.com" style="color:#38bdf8;text-decoration:none;font-weight:500;">MarbleSend</a> instance'
+                . 'Sent from your <a href="' . Edition::ATTRIBUTION_URL . '" style="color:#38bdf8;text-decoration:none;font-weight:500;">MarbleSend</a> instance'
                 . '</p>'
                 . '<p style="margin:0;font-size:11px;color:#475569;">'
                 . 'Self-Hosted Email Marketing Platform • High-Deliverability Architecture'
@@ -549,7 +549,7 @@ HTML;
     public static function renderDoubleOptInDefault(string $confirmLink = '{{confirm_link}}', string $name = '{{name}}'): string
     {
         $poweredBy = self::showAttribution()
-            ? '<p style="margin:0 0 6px 0;font-size:12px;color:#64748b;">Powered by <a href="https://marblesend.com" style="color:#38bdf8;text-decoration:none;font-weight:500;">MarbleSend</a></p>'
+            ? '<p style="margin:0 0 6px 0;font-size:12px;color:#64748b;">Powered by <a href="' . Edition::ATTRIBUTION_URL . '" style="color:#38bdf8;text-decoration:none;font-weight:500;">MarbleSend</a></p>'
             : '';
 
         return '<!DOCTYPE html>

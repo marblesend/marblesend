@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.10.8",
+    "date": "2026-12-20",
+    "is_security_critical": false,
+    "breaking": false,
+    "min_php_version": null,
+    "migrations": [],
+    "categories": [
+      "new-features"
+    ],
+    "public_summary_markdown": "### Highlights in v1.10.8\n- The \"Powered by MarbleSend\" link on public sign-up pages and system emails now points to a dedicated overview page.\n- Link the official WordPress.org listing for MarbleSend Forms in Settings > License and documentation.\n",
+    "technical_notes_markdown": "## v1.10.8 — 2026-12-20\n\n### New features\n\n#### branding\n\nPoint the public sign-up page and system email attribution links at `Edition::ATTRIBUTION_URL` (`https://marblesend.com/en/powered-by/`) instead of the generic root URL.\n\n- Added `Edition::ATTRIBUTION_URL` in `app/lib/Edition.php`.\n- Updated `TransactionalEmailTheme::renderShell()` and `TransactionalEmailTheme::renderDoubleOptInDefault()` in `app/services/TransactionalEmailTheme.php`.\n- Updated `public/subscribe.php`.\n- Updated `tests/Unit/EditionTest.php` and `tests/Integration/PublicAttributionTest.php`.\n\n#### settings-and-docs\n\nAdd the official WordPress.org listing URL for MarbleSend Forms alongside the manual ZIP fallback across Settings and Documentation.\n\n- Added `Url::pluginWordPressOrg()` in `app/lib/Url.php`.\n- Updated the WordPress plugin card in `app/views/settings.php` (`#settings-wp-plugin`).\n- Updated the WordPress prerequisite section in `app/views/docs.php` (`#forms-prerequisite`).\n- Updated `app/lang/*.php` across all 21 locales and `tests/Unit/SettingsLicensePluginDownloadTest.php`.\n\n### Upgrade guide\n\n- **Minimum PHP:** unchanged\n- **Database migrations:** none\n- **Breaking changes:** none\n- **Rollback:** Back up your files and your database before updating. To roll back, restore both from that backup; migrations are additive and safe to leave in place.\n"
+  },
+  {
     "version": "1.10.7",
     "date": "2026-12-14",
     "is_security_critical": false,
