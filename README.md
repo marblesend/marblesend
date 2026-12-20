@@ -4,6 +4,20 @@ MarbleSend Community is a self-hosted email marketing application. You keep your
 
 It is free software under the GNU Affero General Public License, version 3 (see `LICENSE` and `NOTICE.md`).
 
+[Live demo](https://demo.marblesend.com) · [Install guide](https://marblesend.com/en/install-guide/) · [Documentation](https://marblesend.com/en/docs/) · [Releases](https://github.com/marblesend/marblesend/releases) · [Compare with Pro](https://marblesend.com/en/community/)
+
+![Sending a campaign: choose a template, confirm 20 recipients, then read the report](https://marblesend.com/assets/img/community/community-send-campaign.gif)
+
+![Writing a campaign: the HTML editor, a live preview and the recipient list](https://marblesend.com/assets/img/community/composer.png)
+
+![A finished campaign: sent, opened and clicked counts, and the recipients](https://marblesend.com/assets/img/community/campaign-report.png)
+
+The recording and screenshots show the Community edition on a test install with sample contacts. A `PRO` badge marks a feature that only Pro has.
+
+## Try it first
+
+The [live demo](https://demo.marblesend.com) runs MarbleSend Pro, so it also shows features that Community does not have. The sign-in details are on its login page. It is one shared installation that resets about every 3 hours, so do not enter real personal data.
+
 ## What you need
 
 - PHP 8.2 or newer with these extensions: `pdo_mysql`, `openssl`, `mbstring`, `json`, `curl`, `simplexml` and `sodium`. `zip` is needed to install updates from the Update page, and `intl` is optional.
@@ -68,6 +82,19 @@ From the Update page (it needs the installation to be connected to Cloud Add-ons
 ## If you change the code
 
 The GNU Affero General Public License also covers use over a network. If you run a modified version, the people who use it through the network, including the visitors of your public sign-up pages, must be offered the source code of your modified version, for example through a link on those pages. Running the program unchanged needs nothing extra. Renaming rules for a modified version you distribute are in `TRADEMARK.md`.
+
+## Support
+
+Community bug reports go to this repository's Issues page. Replies are best-effort, with no fixed response time, so please search the existing issues first. Direct email support belongs to Pro licenses. The full policy is on the [support page](https://marblesend.com/en/support/).
+
+## Project continuity
+
+Your mailing list does not depend on a hosted service staying online.
+
+- Your contacts, groups, templates, campaigns and logs live in your own database on your own server, and you can export your audience to CSV at any time.
+- The full Community source code is published here under the GNU Affero General Public License, so anyone can read it, back it up or fork it.
+- Every official release package carries an Ed25519 signature that the updater checks before it installs anything. Each release stays on the Releases page with its SHA-256, so you can keep the zip files in your own backups.
+- Cloud Add-ons are optional. Without them you send through any standard SMTP service and update by downloading the newest package.
 
 ## Contributing and security
 
